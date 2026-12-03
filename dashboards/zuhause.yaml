@@ -555,11 +555,12 @@ views:
     - type: heading
       heading: Info
       icon: mdi:information
-    - type: button
+    - &id001
+      type: button
       entity: person.mbabat
       name: Mohammed
       icon: mdi:account-circle
-      icon_height: 56px
+      icon_height: 40px
       show_state: true
       grid_options:
         columns: 6
@@ -583,12 +584,13 @@ views:
             --secondary-text-color: #fff;
             {% endif %}
           }
-          ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
-    - type: button
+          ha-state-icon, ha-icon { --mdc-icon-size: 40px; color: #fff !important; }
+    - &id002
+      type: button
       entity: person.habiba
       name: Habiba
       icon: mdi:account-circle
-      icon_height: 56px
+      icon_height: 40px
       show_state: true
       grid_options:
         columns: 6
@@ -612,8 +614,9 @@ views:
             --secondary-text-color: #fff;
             {% endif %}
           }
-          ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
-    - type: markdown
+          ha-state-icon, ha-icon { --mdc-icon-size: 40px; color: #fff !important; }
+    - &id003
+      type: markdown
       content: |
         {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
         ## ⛽ Tanken
@@ -640,7 +643,8 @@ views:
         {% endif %}
         {% endfor %}
         🟩 günstig · 🟥 teuer
-    - type: markdown
+    - &id004
+      type: markdown
       content: |
         {% set v = states('sensor.stromverbrauch_monat') %}
         {% set k = states('sensor.stromkosten_monat') %}
@@ -762,3 +766,561 @@ views:
     - type: tile
       entity: todo.zuhause
       name: Einkauf & ToDo
+- title: Tablet
+  path: tablet
+  icon: mdi:tablet-dashboard
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    column_span: 3
+    cards:
+    - type: markdown
+      grid_options:
+        columns: full
+        rows: 1
+      content: |
+        {% set h = now().hour %}
+        ## 🕒 {{ now().strftime('%H:%M') }} · {% if 5 <= h < 12 %}Guten Morgen{% elif 12 <= h < 17 %}Guten Tag{% elif 17 <= h < 21 %}Guten Abend{% else %}Gute Nacht{% endif %}, Mohammed, Habiba & Sila
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(120deg, #FF9800, #FF5A00);
+            box-shadow: 0 10px 28px rgba(255,90,0,.3);
+            --primary-text-color: #fff;
+                        color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            padding: 0 12px;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; }
+  - type: grid
+    cards:
+    - type: heading
+      heading: Lichter
+      icon: mdi:lightbulb-group
+    - type: button
+      entity: light.tradfribulbe27wsglobeclear806lm
+      name: Wohnzimmer
+      icon: mdi:sofa
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.essen_licht
+      name: Essen
+      icon: mdi:silverware-fork-knife
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.kuche_licht
+      name: Küche
+      icon: mdi:chef-hat
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfri_bulb_e27_cws_globe_806lm_3
+      name: Schlafzimmer
+      icon: mdi:bed-king
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfri_bulb_e27_cws_globe_806lm_2
+      name: Sila
+      icon: mdi:teddy-bear
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfribulbe27wsglobeclear806lm_2
+      name: Flur
+      icon: mdi:door-open
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: heading
+      heading: Steckdose & TV
+      icon: mdi:power-plug
+    - type: button
+      entity: switch.balkon_steckdose
+      name: Balkon
+      icon: mdi:power-socket-eu
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #55EFC4, #00B894);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(0,184,148,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.babat
+      name: TV
+      icon: mdi:television-ambient-light
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #55EFC4, #00B894);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(0,184,148,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+  - type: grid
+    cards:
+    - type: heading
+      heading: Schnellaktionen
+      icon: mdi:flash
+    - type: button
+      name: Wir sind weg
+      icon: mdi:home-export-outline
+      icon_height: 40px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: script.wir_sind_weg
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 40px; color: #fff !important; }
+    - type: button
+      name: Wir sind da
+      icon: mdi:home-import-outline
+      icon_height: 40px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: script.wir_sind_da
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #FFB300, #FF6600);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 40px; color: #fff !important; }
+    - type: heading
+      heading: Musik
+      icon: mdi:music
+    - type: button
+      entity: media_player.googlehome4783
+      name: Wohnzimmer
+      icon: mdi:speaker-wireless
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.flur
+      name: Flur
+      icon: mdi:speaker
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.schlafzimmerg
+      name: Schlafzimmer
+      icon: mdi:speaker-bluetooth
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.kuche_kuche_lautsprecher
+      name: Küche
+      icon: mdi:speaker-multiple
+      icon_height: 40px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 40px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.gruppe_music
+      name: Alle Boxen an
+      icon: mdi:speaker-multiple
+      icon_height: 40px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: media_player.turn_on
+        target:
+          entity_id:
+          - media_player.googlehome4783
+          - media_player.flur
+          - media_player.schlafzimmerg
+          - media_player.kuche_kuche_lautsprecher
+          - media_player.gruppe_music
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 40px; color: #fff !important; }
+    - type: button
+      entity: media_player.gruppe_music
+      name: Alle Boxen aus
+      icon: mdi:speaker-off
+      icon_height: 40px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: media_player.turn_off
+        target:
+          entity_id:
+          - media_player.googlehome4783
+          - media_player.flur
+          - media_player.schlafzimmerg
+          - media_player.kuche_kuche_lautsprecher
+          - media_player.gruppe_music
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 40px; color: #fff !important; }
+  - type: grid
+    cards:
+    - type: heading
+      heading: Info
+      icon: mdi:information
+    - *id001
+    - *id002
+    - *id003
+    - *id004
