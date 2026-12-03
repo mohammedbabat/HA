@@ -624,17 +624,63 @@ views:
     - type: heading
       heading: Internet
       icon: mdi:speedometer
-    - type: markdown
-      content: |
-        {% set dl = states('sensor.speedtest_download') %}
-        {% set ul = states('sensor.speedtest_upload') %}
-        {% set pg = states('sensor.speedtest_ping') %}
-        {% if dl | is_number %}
-        # ⬇️ {{ dl | float | round(0) | int }} · ⬆️ {{ ul | float | round(0) | int }} Mbit/s
-        ⏱️ Ping {{ pg | float | round(0) | int }} ms
-        {% else %}
-        Noch keine Messung. Einstellungen → Geräte & Dienste → Integration hinzufügen → „Speedtest.net".
-        {% endif %}
+    - type: button
+      entity: sensor.info_speedtest_download
+      name: Download
+      icon: mdi:download
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #4facfe, #2979FF);
+            color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
+    - type: button
+      entity: sensor.info_speedtest_upload
+      name: Upload
+      icon: mdi:upload
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #ff9a9e, #f5576c);
+            color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
+    - type: button
+      entity: sensor.info_speedtest_ping
+      name: Ping
+      icon: mdi:timer-outline
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #43e97b, #12b886);
+            color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
     - type: markdown
       content: |
         {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
