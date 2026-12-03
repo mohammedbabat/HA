@@ -40,6 +40,7 @@ views:
           - type: button
             name: Wir sind weg
             icon: mdi:home-export-outline
+            icon_height: 72px
             show_state: false
             grid_options:
               columns: 6
@@ -50,6 +51,7 @@ views:
           - type: button
             name: Wir sind da
             icon: mdi:home-import-outline
+            icon_height: 72px
             show_state: false
             grid_options:
               columns: 6
@@ -60,135 +62,110 @@ views:
           - type: heading
             heading: Lichter
             icon: mdi:lightbulb-group
-          - type: tile
+          - type: button
             entity: light.tradfribulbe27wsglobeclear806lm
             name: Wohnzimmer
             icon: mdi:sofa
-            vertical: true
-            color: orange
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
-          - type: tile
+          - type: button
             entity: light.essen_licht
             name: Essen
-            icon: mdi:ceiling-light
-            vertical: true
-            color: orange
+            icon: mdi:silverware-fork-knife
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
-          - type: tile
+          - type: button
             entity: light.kuche_licht
             name: Küche
-            icon: mdi:ceiling-light
-            vertical: true
-            color: orange
+            icon: mdi:chef-hat
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
-          - type: tile
+          - type: button
             entity: light.tradfri_bulb_e27_cws_globe_806lm_3
             name: Schlafzimmer
-            icon: mdi:bed
-            vertical: true
-            color: orange
+            icon: mdi:bed-king
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
-          - type: tile
+          - type: button
             entity: light.tradfri_bulb_e27_cws_globe_806lm_2
             name: Sila
-            icon: mdi:lamp
-            vertical: true
-            color: orange
+            icon: mdi:teddy-bear
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
-          - type: tile
+          - type: button
             entity: light.tradfribulbe27wsglobeclear806lm_2
             name: Flur
-            icon: mdi:lightbulb
-            vertical: true
-            color: orange
+            icon: mdi:door-open
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 4
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-            features:
-              - type: light-brightness
-            features_position: bottom
           - type: heading
             heading: Steckdose & TV
             icon: mdi:power-plug
-          - type: tile
+          - type: button
             entity: switch.balkon_steckdose
             name: Balkon
             icon: mdi:power-socket-eu
-            vertical: true
-            color: orange
+            icon_height: 64px
+            show_state: true
             grid_options:
-              columns: 4
+              columns: 6
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.babat
             name: TV
-            icon: mdi:television
-            vertical: true
+            icon: mdi:television-ambient-light
+            icon_height: 64px
+            show_state: true
             grid_options:
-              columns: 4
+              columns: 6
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
@@ -210,89 +187,68 @@ views:
                 name: Box
               - entity: select.info_yt_m_play_mode
                 name: Wiedergabe
-          - type: tile
+          - type: button
             entity: media_player.googlehome4783
             name: Wohnzimmer
             icon: mdi:speaker-wireless
-            color: orange
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 6
-            features:
-              - type: media-player-volume-slider
-            features_position: bottom
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.flur
             name: Flur
-            icon: mdi:speaker-wireless
-            color: orange
+            icon: mdi:speaker
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 6
-            features:
-              - type: media-player-volume-slider
-            features_position: bottom
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.schlafzimmerg
             name: Schlafzimmer
-            icon: mdi:speaker-wireless
-            color: orange
+            icon: mdi:speaker-bluetooth
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 6
-            features:
-              - type: media-player-volume-slider
-            features_position: bottom
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.kuche_kuche_lautsprecher
             name: Küche
-            icon: mdi:speaker-wireless
-            color: orange
+            icon: mdi:speaker-multiple
+            icon_height: 64px
+            show_state: true
             grid_options:
               columns: 6
-            features:
-              - type: media-player-volume-slider
-            features_position: bottom
+              rows: 2
             tap_action:
-              action: toggle
-            icon_tap_action:
               action: toggle
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.gruppe_music
             name: Alle Boxen an
             icon: mdi:speaker-multiple
-            color: orange
-            vertical: false
+            icon_height: 64px
+            show_state: false
             grid_options:
               columns: 6
+              rows: 2
             tap_action:
-              action: perform-action
-              perform_action: media_player.turn_on
-              target:
-                entity_id:
-                  - media_player.googlehome4783
-                  - media_player.flur
-                  - media_player.schlafzimmerg
-                  - media_player.kuche_kuche_lautsprecher
-                  - media_player.gruppe_music
-            icon_tap_action:
               action: perform-action
               perform_action: media_player.turn_on
               target:
@@ -304,25 +260,16 @@ views:
                   - media_player.gruppe_music
             hold_action:
               action: more-info
-          - type: tile
+          - type: button
             entity: media_player.gruppe_music
             name: Alle Boxen aus
             icon: mdi:speaker-off
-            color: grey
-            vertical: false
+            icon_height: 64px
+            show_state: false
             grid_options:
               columns: 6
+              rows: 2
             tap_action:
-              action: perform-action
-              perform_action: media_player.turn_off
-              target:
-                entity_id:
-                  - media_player.googlehome4783
-                  - media_player.flur
-                  - media_player.schlafzimmerg
-                  - media_player.kuche_kuche_lautsprecher
-                  - media_player.gruppe_music
-            icon_tap_action:
               action: perform-action
               perform_action: media_player.turn_off
               target:

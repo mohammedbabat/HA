@@ -11,6 +11,10 @@ Orange Weiss:
       state-icon-color: "#FF6600"
       paper-slider-active-color: "#FF6600"
       divider-color: "#EFE7DD"
+      state-light-active-color: "#FFB300"
+      state-media_player-active-color: "#7C4DFF"
+      state-switch-active-color: "#00B894"
+      state-inactive-color: "#C9C2B8"
     dark:
       primary-color: "#FF8A3D"
       accent-color: "#FFB066"
@@ -20,6 +24,9 @@ Orange Weiss:
       primary-text-color: "#F2F2F2"
       secondary-text-color: "#B0B0B0"
       state-icon-color: "#FF8A3D"
+      state-light-active-color: "#FFC233"
+      state-media_player-active-color: "#9C7BFF"
+      state-switch-active-color: "#2FD5AE"
   ha-card-border-radius: 24px
   ha-card-border-width: 0px
   ha-card-box-shadow: 0 4px 18px rgba(255, 102, 0, 0.10)
