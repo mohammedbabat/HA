@@ -213,38 +213,75 @@ views:
           - type: tile
             entity: media_player.googlehome4783
             name: Wohnzimmer
-            icon: mdi:speaker
-            vertical: true
+            icon: mdi:speaker-wireless
+            color: orange
             grid_options:
-              columns: 4
+              columns: 6
+            features:
+              - type: media-player-volume-slider
+            features_position: bottom
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
           - type: tile
             entity: media_player.flur
             name: Flur
-            icon: mdi:speaker
-            vertical: true
+            icon: mdi:speaker-wireless
+            color: orange
             grid_options:
-              columns: 4
+              columns: 6
+            features:
+              - type: media-player-volume-slider
+            features_position: bottom
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
           - type: tile
             entity: media_player.schlafzimmerg
             name: Schlafzimmer
-            icon: mdi:speaker
-            vertical: true
+            icon: mdi:speaker-wireless
+            color: orange
             grid_options:
-              columns: 4
+              columns: 6
+            features:
+              - type: media-player-volume-slider
+            features_position: bottom
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
           - type: tile
             entity: media_player.kuche_kuche_lautsprecher
             name: Küche
-            icon: mdi:speaker
-            vertical: true
+            icon: mdi:speaker-wireless
+            color: orange
             grid_options:
-              columns: 4
+              columns: 6
+            features:
+              - type: media-player-volume-slider
+            features_position: bottom
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
           - type: tile
             entity: media_player.gruppe_music
-            name: Alle Boxen
-            icon: mdi:speaker
-            vertical: true
+            name: Alle Boxen an
+            icon: mdi:speaker-multiple
+            color: orange
+            vertical: false
             grid_options:
-              columns: 4
+              columns: 6
             tap_action:
               action: perform-action
               perform_action: media_player.turn_on
@@ -258,6 +295,36 @@ views:
             icon_tap_action:
               action: perform-action
               perform_action: media_player.turn_on
+              target:
+                entity_id:
+                  - media_player.googlehome4783
+                  - media_player.flur
+                  - media_player.schlafzimmerg
+                  - media_player.kuche_kuche_lautsprecher
+                  - media_player.gruppe_music
+            hold_action:
+              action: more-info
+          - type: tile
+            entity: media_player.gruppe_music
+            name: Alle Boxen aus
+            icon: mdi:speaker-off
+            color: grey
+            vertical: false
+            grid_options:
+              columns: 6
+            tap_action:
+              action: perform-action
+              perform_action: media_player.turn_off
+              target:
+                entity_id:
+                  - media_player.googlehome4783
+                  - media_player.flur
+                  - media_player.schlafzimmerg
+                  - media_player.kuche_kuche_lautsprecher
+                  - media_player.gruppe_music
+            icon_tap_action:
+              action: perform-action
+              perform_action: media_player.turn_off
               target:
                 entity_id:
                   - media_player.googlehome4783
