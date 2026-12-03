@@ -1,718 +1,671 @@
 title: Zuhause
 views:
-  - title: Zuhause
-    path: wall
-    icon: mdi:home
-    type: sections
-    max_columns: 3
-    sections:
-      # ---------- 1. WILLKOMMEN ----------
-      - type: grid
-        column_span: 3
-        cards:
-          - type: markdown
-            grid_options:
-              columns: full
-            content: >
-              {% set h = now().hour %}
-              {% set tage = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'] %}
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
-              <div style="font-size:64px;font-weight:700;line-height:1">{{ now().strftime('%H:%M') }}</div>
-              <div><div style="font-size:26px;font-weight:700">{% if 5 <= h < 12 %}Guten Morgen{% elif 12 <= h < 17 %}Guten Tag{% elif 17 <= h < 21 %}Guten Abend{% else %}Gute Nacht{% endif %}, Mohammed, Habiba &amp; Sila</div>
-              <div style="opacity:.9">{{ tage[now().weekday()] }}, {{ now().strftime('%d.%m.%Y') }}</div></div>
-              <ha-icon icon="mdi:weather-sunny" style="--mdc-icon-size:64px"></ha-icon>
-              </div>
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 32px;
-                  background: linear-gradient(120deg, #FF9800, #FF5A00);
-                  box-shadow: 0 10px 28px rgba(255,90,0,.3);
-                  --primary-text-color: #fff;
-                  --secondary-text-color: #ffffffcc;
-                  color: #fff;
-                  padding: 8px 12px;
-                }
-      # ---------- 2. GERÄTE ----------
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: Schnellaktionen
-            icon: mdi:flash
-          - type: button
-            name: Wir sind weg
-            icon: mdi:home-export-outline
-            icon_height: 64px
-            show_state: false
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: perform-action
-              perform_action: script.wir_sind_weg
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
-                  color: #fff;
-                }
-                ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
-          - type: button
-            name: Wir sind da
-            icon: mdi:home-import-outline
-            icon_height: 64px
-            show_state: false
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: perform-action
-              perform_action: script.wir_sind_da
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  background: linear-gradient(135deg, #FFB300, #FF6600);
-                  color: #fff;
-                }
-                ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
-          - type: heading
-            heading: Lichter
-            icon: mdi:lightbulb-group
-          - type: button
-            entity: light.tradfribulbe27wsglobeclear806lm
-            name: Wohnzimmer
-            icon: mdi:sofa
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: light.essen_licht
-            name: Essen
-            icon: mdi:silverware-fork-knife
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: light.kuche_licht
-            name: Küche
-            icon: mdi:chef-hat
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: light.tradfri_bulb_e27_cws_globe_806lm_3
-            name: Schlafzimmer
-            icon: mdi:bed-king
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: light.tradfri_bulb_e27_cws_globe_806lm_2
-            name: Sila
-            icon: mdi:teddy-bear
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: light.tradfribulbe27wsglobeclear806lm_2
-            name: Flur
-            icon: mdi:door-open
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #FFB300, #FF7A00);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(255,122,0,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: heading
-            heading: Steckdose & TV
-            icon: mdi:power-plug
-          - type: button
-            entity: switch.balkon_steckdose
-            name: Balkon
-            icon: mdi:power-socket-eu
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if is_state(config.entity, 'on') %}
-                  background: linear-gradient(135deg, #55EFC4, #00B894);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(0,184,148,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: media_player.babat
-            name: TV
-            icon: mdi:television-ambient-light
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
-                  background: linear-gradient(135deg, #55EFC4, #00B894);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(0,184,148,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: heading
-            heading: Musik
-            icon: mdi:music
-          - type: button
-            entity: media_player.googlehome4783
-            name: Wohnzimmer
-            icon: mdi:speaker-wireless
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 3
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
-                  background: linear-gradient(135deg, #B388FF, #7C4DFF);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(124,77,255,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: media_player.flur
-            name: Flur
-            icon: mdi:speaker
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 3
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
-                  background: linear-gradient(135deg, #B388FF, #7C4DFF);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(124,77,255,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: media_player.schlafzimmerg
-            name: Schlafzimmer
-            icon: mdi:speaker-bluetooth
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 3
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
-                  background: linear-gradient(135deg, #B388FF, #7C4DFF);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(124,77,255,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: media_player.kuche_kuche_lautsprecher
-            name: Küche
-            icon: mdi:speaker-multiple
-            icon_height: 64px
-            show_state: true
-            grid_options:
-              columns: 3
-              rows: 2
-            tap_action:
-              action: toggle
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  padding: 6px 0;
-                  {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
-                  background: linear-gradient(135deg, #B388FF, #7C4DFF);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(124,77,255,.35);
-                  {% else %}
-                  color: var(--primary-text-color);
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon {
-                  --mdc-icon-size: 64px;
-                  color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
-                }
-                .state, span.state { color: inherit !important; opacity: .85; }
-          - type: button
-            entity: media_player.gruppe_music
-            name: Alle Boxen an
-            icon: mdi:speaker-multiple
-            icon_height: 64px
-            show_state: false
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: perform-action
-              perform_action: media_player.turn_on
-              target:
-                entity_id:
-                  - media_player.googlehome4783
-                  - media_player.flur
-                  - media_player.schlafzimmerg
-                  - media_player.kuche_kuche_lautsprecher
-                  - media_player.gruppe_music
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  background: linear-gradient(135deg, #B388FF, #7C4DFF);
-                  color: #fff;
-                }
-                ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
-          - type: button
-            entity: media_player.gruppe_music
-            name: Alle Boxen aus
-            icon: mdi:speaker-off
-            icon_height: 64px
-            show_state: false
-            grid_options:
-              columns: 6
-              rows: 2
-            tap_action:
-              action: perform-action
-              perform_action: media_player.turn_off
-              target:
-                entity_id:
-                  - media_player.googlehome4783
-                  - media_player.flur
-                  - media_player.schlafzimmerg
-                  - media_player.kuche_kuche_lautsprecher
-                  - media_player.gruppe_music
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
-                  color: #fff;
-                }
-                ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
-      # ---------- 3. INFO ----------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Info
-            icon: mdi:information
-          - type: button
-            entity: person.mbabat
-            name: Mohammed
-            icon: mdi:account-circle
-            icon_height: 56px
-            show_state: true
-            grid_options:
-              columns: 6
-              rows: 2
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  {% if is_state(config.entity, 'home') %}
-                  background: linear-gradient(135deg, #6BD98A, #1FA855);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(31,168,85,.3);
-                  {% else %}
-                  background: linear-gradient(135deg, #B7B2AA, #8F8A82);
-                  color: #fff;
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
-          - type: button
-            entity: person.habiba
-            name: Habiba
-            icon: mdi:account-circle
-            icon_height: 56px
-            show_state: true
-            grid_options:
-              columns: 6
-              rows: 2
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 26px;
-                  {% if is_state(config.entity, 'home') %}
-                  background: linear-gradient(135deg, #6BD98A, #1FA855);
-                  color: #fff;
-                  box-shadow: 0 8px 22px rgba(31,168,85,.3);
-                  {% else %}
-                  background: linear-gradient(135deg, #B7B2AA, #8F8A82);
-                  color: #fff;
-                  {% endif %}
-                }
-                ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
-          - type: markdown
-            content: >
-              {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
-              <div style="font-weight:700;font-size:17px;margin-bottom:10px"><ha-icon icon="mdi:gas-station" style="color:#E03131"></ha-icon> Tanken</div>
-              {% for fuel in ['Super E10', 'Super', 'Diesel'] %}
-              {% set ns = namespace(items=[]) %}
-              {% for e in ents %}
-              {% set n = state_attr(e, 'friendly_name') or '' %}
-              {% if n.endswith(fuel) and states(e) | is_number %}
-              {% set ns.items = ns.items + [[states(e) | float, n | replace(' ' ~ fuel, '')]] %}
-              {% endif %}
-              {% endfor %}
-              {% set items = ns.items | sort %}
-              {% if items %}
-              {% set lo = items[0][0] %}{% set hi = items[-1][0] %}
-              <div style="font-size:13px;opacity:.7;margin-top:8px">{{ fuel }}</div>
-              {% for it in items %}
-              {% set many = items | length > 1 %}
-              {% set col = '#22b36b' if (many and loop.first) else ('#e03131' if (many and loop.last) else '#f0a500') %}
-              {% set w = 45 + (((it[0] - lo) / (hi - lo) * 55) if hi > lo else 0) %}
-              <div style="position:relative;height:34px;border-radius:12px;background:rgba(128,128,128,.15);margin-top:5px;overflow:hidden"><div style="position:absolute;inset:0 auto 0 0;width:{{ w | round | int }}%;background:{{ col }};border-radius:12px"></div><div style="position:relative;line-height:34px;padding-left:12px;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.4)">{{ '%.3f' | format(it[0]) }} € <span style="font-weight:400;font-size:12px">· {{ it[1] }}</span></div></div>
-              {% endfor %}
-              {% endif %}
-              {% endfor %}
-              <div style="font-size:12px;opacity:.6;margin-top:8px">grün = günstig · rot = teuer</div>
-          - type: markdown
-            content: >
-              {% set v = states('sensor.stromverbrauch_monat') %}
-              {% set k = states('sensor.stromkosten_monat') %}
-              {% set a = states('input_number.strom_stand_aktuell') | float(0) %}
-              {% set m = states('input_number.strom_stand_monatsanfang') | float(0) %}
-              <div style="font-weight:700;font-size:17px;margin-bottom:8px"><ha-icon icon="mdi:flash" style="color:#FF6600"></ha-icon> Strom · Monat</div>
-              {% if m <= 0 or a < m %}
-              <div style="padding:12px;border-radius:16px;background:rgba(255,102,0,.12)">Bitte unten den <b>Zählerstand Monatsanfang</b> und den <b>aktuellen Zählerstand</b> eintragen.</div>
-              {% elif v | is_number and k | is_number %}
-              {% set pct = ([[(k | float / 119 * 100), 0] | max, 100] | min) | round | int %}
-              <div style="font-size:40px;font-weight:700;line-height:1">{{ v | float | round(1) }} <span style="font-size:16px;font-weight:500;opacity:.6">kWh</span></div>
-              <div style="height:12px;border-radius:99px;background:rgba(128,128,128,.15);margin:10px 0 6px;overflow:hidden"><div style="height:100%;width:{{ pct }}%;background:linear-gradient(90deg,#FFB300,#FF6600);border-radius:99px"></div></div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;opacity:.8"><span>Kosten {{ k | float | round(2) }} €</span><span>Abschlag 119 € · <b style="color:{{ '#1FA855' if k | float <= 119 else '#E03131' }}">{{ (119 - k | float) | round(2) }} €</b></span></div>
-              {% endif %}
-          - type: entities
-            entities:
-              - entity: input_number.strom_stand_aktuell
-              - entity: input_number.strom_stand_monatsanfang
-              - entity: input_number.strom_preis
-          - type: heading
-            heading: Internet
-            icon: mdi:speedometer
-          - type: button
-            entity: sensor.speedtest_download
-            name: Download
-            icon: mdi:download
-            icon_height: 36px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 22px;
-                  background: linear-gradient(135deg, #4facfe, #2979FF);
-                  color: #fff;
-                }
-                ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-          - type: button
-            entity: sensor.speedtest_upload
-            name: Upload
-            icon: mdi:upload
-            icon_height: 36px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 22px;
-                  background: linear-gradient(135deg, #ff9a9e, #f5576c);
-                  color: #fff;
-                }
-                ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-          - type: button
-            entity: sensor.speedtest_ping
-            name: Ping
-            icon: mdi:timer-outline
-            icon_height: 36px
-            show_state: true
-            grid_options:
-              columns: 4
-              rows: 2
-            hold_action:
-              action: more-info
-            card_mod:
-              style: |
-                ha-card {
-                  border-radius: 22px;
-                  background: linear-gradient(135deg, #43e97b, #12b886);
-                  color: #fff;
-                }
-                ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-          - type: markdown
-            content: >
-              {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
-              {% set ns = namespace(rows=[]) %}
-              {% for e in d %}
-              {% if is_state(e, 'home') %}
-              {% set n = state_attr(e, 'friendly_name') or e %}
-              {% set ip = state_attr(e, 'ip') or '' %}
-              {% set l = n | lower %}
-              {% if 'gateway' in l or 'router' in l or 'udm' in l %}{% set ic = 'mdi:router-wireless' %}
-              {% elif state_attr(e, 'is_wired') %}{% set ic = 'mdi:lan' %}
-              {% elif 'tv' in l or 'samsung' in l %}{% set ic = 'mdi:television' %}
-              {% elif 'phone' in l or 'pixel' in l or 'galaxy' in l %}{% set ic = 'mdi:cellphone' %}
-              {% elif 'flur' in l or 'zimmer' in l or 'ap' in l %}{% set ic = 'mdi:access-point' %}
-              {% else %}{% set ic = 'mdi:devices' %}{% endif %}
-              {% set ns.rows = ns.rows + [[n, ip, ic]] %}
-              {% endif %}
-              {% endfor %}
-              <div style="font-weight:700;font-size:17px;margin-bottom:8px"><ha-icon icon="mdi:wifi" style="color:#2979FF"></ha-icon> Im WLAN · {{ ns.rows | length }} Geräte</div>
-              {% if d | length == 0 %}
-              Keine UniFi-Geräte gefunden. In der UniFi-Integration unter „Konfigurieren" das Verfolgen von Clients einschalten.
-              {% endif %}
-              {% for r in ns.rows | sort %}
-              <div style="display:flex;align-items:center;gap:12px;padding:6px 0"><div style="width:42px;height:42px;border-radius:14px;background:rgba(41,121,255,.12);display:grid;place-items:center"><ha-icon icon="{{ r[2] }}" style="color:#2979FF"></ha-icon></div><div><b>{{ r[0] }}</b><div style="font-size:12px;opacity:.65">{{ r[1] }}</div></div></div>
-              {% endfor %}
-          - type: tile
-            entity: binary_sensor.flowsinsor_belegung
-            name: Belegung
-          - type: tile
-            entity: binary_sensor.workday_sensor_de
-            name: Arbeitstag
-          - type: tile
-            entity: todo.zuhause
-            name: Einkauf & ToDo
+- title: Zuhause
+  path: wall
+  icon: mdi:home
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    column_span: 3
+    cards:
+    - type: markdown
+      grid_options:
+        columns: full
+      content: |
+        {% set h = now().hour %}
+        {% set tage = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'] %}
+        # 🕒 {{ now().strftime('%H:%M') }}
+        ## {% if 5 <= h < 12 %}🌅 Guten Morgen{% elif 12 <= h < 17 %}☀️ Guten Tag{% elif 17 <= h < 21 %}🌆 Guten Abend{% else %}🌙 Gute Nacht{% endif %}, Mohammed, Habiba & Sila
+        {{ tage[now().weekday()] }}, {{ now().strftime('%d.%m.%Y') }}
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 32px;
+            background: linear-gradient(120deg, #FF9800, #FF5A00);
+            box-shadow: 0 10px 28px rgba(255,90,0,.3);
+            --primary-text-color: #fff;
+            --secondary-text-color: #ffffffcc;
+            color: #fff;
+            padding: 8px 12px;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Schnellaktionen
+      icon: mdi:flash
+    - type: button
+      name: Wir sind weg
+      icon: mdi:home-export-outline
+      icon_height: 64px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: script.wir_sind_weg
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
+            color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
+    - type: button
+      name: Wir sind da
+      icon: mdi:home-import-outline
+      icon_height: 64px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: script.wir_sind_da
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #FFB300, #FF6600);
+            color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
+    - type: heading
+      heading: Lichter
+      icon: mdi:lightbulb-group
+    - type: button
+      entity: light.tradfribulbe27wsglobeclear806lm
+      name: Wohnzimmer
+      icon: mdi:sofa
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.essen_licht
+      name: Essen
+      icon: mdi:silverware-fork-knife
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.kuche_licht
+      name: Küche
+      icon: mdi:chef-hat
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfri_bulb_e27_cws_globe_806lm_3
+      name: Schlafzimmer
+      icon: mdi:bed-king
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfri_bulb_e27_cws_globe_806lm_2
+      name: Sila
+      icon: mdi:teddy-bear
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: light.tradfribulbe27wsglobeclear806lm_2
+      name: Flur
+      icon: mdi:door-open
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #FFB300, #FF7A00);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255,122,0,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: heading
+      heading: Steckdose & TV
+      icon: mdi:power-plug
+    - type: button
+      entity: switch.balkon_steckdose
+      name: Balkon
+      icon: mdi:power-socket-eu
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if is_state(config.entity, 'on') %}
+            background: linear-gradient(135deg, #55EFC4, #00B894);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(0,184,148,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if is_state(config.entity, 'on') else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.babat
+      name: TV
+      icon: mdi:television-ambient-light
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #55EFC4, #00B894);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(0,184,148,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: heading
+      heading: Musik
+      icon: mdi:music
+    - type: button
+      entity: media_player.googlehome4783
+      name: Wohnzimmer
+      icon: mdi:speaker-wireless
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 3
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.flur
+      name: Flur
+      icon: mdi:speaker
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 3
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.schlafzimmerg
+      name: Schlafzimmer
+      icon: mdi:speaker-bluetooth
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 3
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.kuche_kuche_lautsprecher
+      name: Küche
+      icon: mdi:speaker-multiple
+      icon_height: 64px
+      show_state: true
+      grid_options:
+        columns: 3
+        rows: 2
+      tap_action:
+        action: toggle
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            padding: 6px 0;
+            {% if not is_state(config.entity, ['off','unavailable','unknown','standby']) %}
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(124,77,255,.35);
+            {% else %}
+            color: var(--primary-text-color);
+            {% endif %}
+          }
+          ha-state-icon, ha-icon {
+            --mdc-icon-size: 64px;
+            color: {{ '#fff' if not is_state(config.entity, ['off','unavailable','unknown','standby']) else '#B9B1A6' }} !important;
+          }
+          .state, span.state { color: inherit !important; opacity: .85; }
+    - type: button
+      entity: media_player.gruppe_music
+      name: Alle Boxen an
+      icon: mdi:speaker-multiple
+      icon_height: 64px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: media_player.turn_on
+        target:
+          entity_id:
+          - media_player.googlehome4783
+          - media_player.flur
+          - media_player.schlafzimmerg
+          - media_player.kuche_kuche_lautsprecher
+          - media_player.gruppe_music
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #B388FF, #7C4DFF);
+            color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
+    - type: button
+      entity: media_player.gruppe_music
+      name: Alle Boxen aus
+      icon: mdi:speaker-off
+      icon_height: 64px
+      show_state: false
+      grid_options:
+        columns: 6
+        rows: 2
+      tap_action:
+        action: perform-action
+        perform_action: media_player.turn_off
+        target:
+          entity_id:
+          - media_player.googlehome4783
+          - media_player.flur
+          - media_player.schlafzimmerg
+          - media_player.kuche_kuche_lautsprecher
+          - media_player.gruppe_music
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            background: linear-gradient(135deg, #8E9AAF, #5C6B8A);
+            color: #fff;
+          }
+          ha-icon, ha-state-icon { --mdc-icon-size: 64px; color: #fff !important; }
+  - type: grid
+    cards:
+    - type: heading
+      heading: Info
+      icon: mdi:information
+    - type: button
+      entity: person.mbabat
+      name: Mohammed
+      icon: mdi:account-circle
+      icon_height: 56px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            {% if is_state(config.entity, 'home') %}
+            background: linear-gradient(135deg, #6BD98A, #1FA855);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(31,168,85,.3);
+            {% else %}
+            background: linear-gradient(135deg, #B7B2AA, #8F8A82);
+            color: #fff;
+            {% endif %}
+          }
+          ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
+    - type: button
+      entity: person.habiba
+      name: Habiba
+      icon: mdi:account-circle
+      icon_height: 56px
+      show_state: true
+      grid_options:
+        columns: 6
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 26px;
+            {% if is_state(config.entity, 'home') %}
+            background: linear-gradient(135deg, #6BD98A, #1FA855);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(31,168,85,.3);
+            {% else %}
+            background: linear-gradient(135deg, #B7B2AA, #8F8A82);
+            color: #fff;
+            {% endif %}
+          }
+          ha-state-icon, ha-icon { --mdc-icon-size: 56px; color: #fff !important; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## ⛽ Tanken
+        {% for fuel in ['Super E10', 'Super', 'Diesel'] %}
+        {% set ns = namespace(items=[]) %}
+        {% for e in ents %}
+        {% set n = state_attr(e, 'friendly_name') or '' %}
+        {% if n.endswith(fuel) and states(e) | is_number %}
+        {% set ns.items = ns.items + [[states(e) | float, n | replace(' ' ~ fuel, '')]] %}
+        {% endif %}
+        {% endfor %}
+        {% set items = ns.items | sort %}
+        {% if items %}
+        {% set lo = items[0][0] %}{% set hi = items[-1][0] %}
+        **{{ fuel }}**
+
+        {% for it in items %}
+        {% set many = items | length > 1 %}
+        {% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}
+        {% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}
+        {{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
+        {% endfor %}
+
+        {% endif %}
+        {% endfor %}
+        🟩 günstig · 🟥 teuer
+    - type: markdown
+      content: |
+        {% set v = states('sensor.stromverbrauch_monat') %}
+        {% set k = states('sensor.stromkosten_monat') %}
+        {% set a = states('input_number.strom_stand_aktuell') | float(0) %}
+        {% set m = states('input_number.strom_stand_monatsanfang') | float(0) %}
+        ## ⚡ Strom · Monat
+        {% if m <= 0 or a < m %}
+        Bitte unten den **Zählerstand Monatsanfang** und den **aktuellen Zählerstand** eintragen.
+        {% elif v | is_number and k | is_number %}
+        # {{ v | float | round(1) }} kWh
+        {% set pct = ([[(k | float / 119 * 100), 0] | max, 100] | min) %}
+        {% set n = (pct / 10) | round | int %}
+        {{ '🟧' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
+
+        Kosten **{{ k | float | round(2) }} €** von 119 € Abschlag · {{ '🟢' if k | float <= 119 else '🔴' }} {{ (119 - k | float) | round(2) }} €
+        {% endif %}
+    - type: entities
+      entities:
+      - entity: input_number.strom_stand_aktuell
+      - entity: input_number.strom_stand_monatsanfang
+      - entity: input_number.strom_preis
+    - type: heading
+      heading: Internet
+      icon: mdi:speedometer
+    - type: markdown
+      content: |
+        {% set dl = states('sensor.speedtest_download') %}
+        {% set ul = states('sensor.speedtest_upload') %}
+        {% set pg = states('sensor.speedtest_ping') %}
+        {% if dl | is_number %}
+        # ⬇️ {{ dl | float | round(0) | int }} · ⬆️ {{ ul | float | round(0) | int }} Mbit/s
+        ⏱️ Ping {{ pg | float | round(0) | int }} ms
+        {% else %}
+        Noch keine Messung. Einstellungen → Geräte & Dienste → Integration hinzufügen → „Speedtest.net".
+        {% endif %}
+    - type: markdown
+      content: |
+        {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
+        {% set ns = namespace(rows=[]) %}
+        {% for e in d %}
+        {% if is_state(e, 'home') %}
+        {% set n = state_attr(e, 'friendly_name') or e %}
+        {% set ip = state_attr(e, 'ip') or '' %}
+        {% set l = n | lower %}
+        {% if 'gateway' in l or 'router' in l or 'udm' in l %}{% set ic = '🛜' %}
+        {% elif state_attr(e, 'is_wired') %}{% set ic = '🔌' %}
+        {% elif 'tv' in l or 'samsung' in l %}{% set ic = '📺' %}
+        {% elif 'phone' in l or 'pixel' in l or 'galaxy' in l %}{% set ic = '📱' %}
+        {% elif 'flur' in l or 'zimmer' in l %}{% set ic = '📡' %}
+        {% else %}{% set ic = '💻' %}{% endif %}
+        {% set ns.rows = ns.rows + [[n, ip, ic]] %}
+        {% endif %}
+        {% endfor %}
+        ## 📶 Im WLAN · {{ ns.rows | length }} Geräte
+        {% if d | length == 0 %}
+        Keine UniFi-Geräte gefunden. In der UniFi-Integration unter „Konfigurieren" das Verfolgen von Clients einschalten.
+        {% endif %}
+        {% for r in ns.rows | sort %}
+        {{ r[2] }} **{{ r[0] }}** · {{ r[1] }}<br>
+        {% endfor %}
+    - type: tile
+      entity: binary_sensor.flowsinsor_belegung
+      name: Belegung
+    - type: tile
+      entity: binary_sensor.workday_sensor_de
+      name: Arbeitstag
+    - type: tile
+      entity: todo.zuhause
+      name: Einkauf & ToDo
