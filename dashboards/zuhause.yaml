@@ -232,6 +232,13 @@ views:
             grid_options:
               columns: 4
           - type: tile
+            entity: media_player.kuche_kuche_lautsprecher
+            name: Küche
+            icon: mdi:speaker
+            vertical: true
+            grid_options:
+              columns: 4
+          - type: tile
             entity: media_player.gruppe_music
             name: Alle Boxen
             icon: mdi:speaker
@@ -246,6 +253,7 @@ views:
                   - media_player.googlehome4783
                   - media_player.flur
                   - media_player.schlafzimmerg
+                  - media_player.kuche_kuche_lautsprecher
                   - media_player.gruppe_music
             icon_tap_action:
               action: perform-action
@@ -255,6 +263,7 @@ views:
                   - media_player.googlehome4783
                   - media_player.flur
                   - media_player.schlafzimmerg
+                  - media_player.kuche_kuche_lautsprecher
                   - media_player.gruppe_music
             hold_action:
               action: more-info
