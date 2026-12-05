@@ -2087,8 +2087,8 @@ views:
     - type: markdown
       content: |
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## 📆 Vertragsjahr ab 01.02.2026
         {% if j <= 0 %}Bitte *Zählerstand Vertragsbeginn* eintragen (29537).{% else %}
         # {{ v | round(0) | int }} von 4.000 kWh
@@ -2116,8 +2116,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## ⚡
         {% if j <= 0 %}
         # –
@@ -2143,8 +2143,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## 💶
         {% if j <= 0 %}
         # –
@@ -2170,8 +2170,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## 📈
         {% if j <= 0 %}
         # –
@@ -2197,8 +2197,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## 💰
         {% if j <= 0 %}
         # –
@@ -2224,8 +2224,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## 📅
         {% if j <= 0 %}
         # –
@@ -2251,8 +2251,8 @@ views:
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
         {% set j = 29537 %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}{% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}{% set k = v * pp + 173.93 * tage / 365 %}
         ## ⚖️
         {% if j <= 0 %}
         # –
@@ -2274,22 +2274,30 @@ views:
       grid_options:
         columns: 6
         rows: 3
-    - type: gauge
-      entity: sensor.stromkosten_jahr
-      name: Kosten Jahr bisher (Abschlag bis heute)
-      min: 0
-      max: 1500
-      needle: true
-      severity:
-        green: 0
-        yellow: 1100
-        red: 1422
-      grid_options:
-        columns: 12
-        rows: 4
+    - type: markdown
+      content: |
+        {% set v = [states('input_number.strom_stand_aktuell') | float(0) - 29537, 0] | max %}
+        {% set pp = states('input_number.strom_preis') | float(0) %}{% set pp = pp if pp > 0 else 0.312 %}
+        {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}
+        {% set k = v * pp + 173.93 * tage / 365 %}{% set soll = 1422 * tage / 365 %}
+        ## 🎯 Kosten vs. Abschlag
+        # {{ k | round(0) | int }} € von {{ soll | round(0) | int }} €
+        {% set pct = ([[(k / soll * 100), 0] | max, 100] | min) if soll > 0 else 0 %}{% set n = (pct / 10) | round | int %}{{ '🟩' * n if k <= soll else '🟥' * n }}{{ '⬜' * (10 - n) }}
+        {{ '🟢 unter dem Abschlag' if k <= soll else '🔴 über dem Abschlag' }}, bisher bezahlt: **{{ soll | round(0) | int }} €**
       card_mod:
         style: |
-          ha-card { border-radius: 24px; }
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0F766E);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 12
+        rows: 3
   - type: grid
     column_span: 2
     cards:
