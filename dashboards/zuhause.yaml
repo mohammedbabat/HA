@@ -1742,6 +1742,10 @@ views:
   - type: grid
     column_span: 2
     cards:
+    - type: heading
+      heading: Günstigste Preise jetzt
+      icon: mdi:trophy
+      heading_style: title
     - type: markdown
       content: |
         {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
@@ -1820,6 +1824,13 @@ views:
             color: #fff;
           }
           ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Alle Tankstellen im Vergleich
+      icon: mdi:format-list-numbered
+      heading_style: title
     - type: markdown
       content: |
         {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
@@ -1874,6 +1885,13 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Öffnungsstatus
+      icon: mdi:store-clock
+      heading_style: title
     - type: markdown
       content: |
         {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
@@ -2379,6 +2397,13 @@ views:
             color: #fff;
           }
           ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Geschwindigkeit
+      icon: mdi:speedometer
+      heading_style: title
     - type: button
       entity: sensor.info_speedtest_download
       name: Download
@@ -2464,6 +2489,13 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Verlauf
+      icon: mdi:chart-line
+      heading_style: title
     - type: history-graph
       title: Verlauf 3 Tage
       hours_to_show: 72
@@ -2487,6 +2519,13 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Geräte im WLAN
+      icon: mdi:wifi
+      heading_style: title
     - type: markdown
       content: |
         {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
