@@ -2333,20 +2333,6 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
-    - type: markdown
-      content: |
-        ### ℹ️ So geht es
-        1. **Zählerstand aktuell** am Zähler ablesen und oben eintragen, dann den grünen Knopf **„Eintragung speichern“** drücken. Er schreibt Datum und Stand in die Liste.
-        2. **Am Monatsersten** den Stand zusätzlich bei *Zählerstand Monatsanfang* eintragen.
-        3. Das Vertragsjahr rechnet ab **29537 kWh** (01.02.2026), das ist fest eingestellt.
-        4. Kosten = Verbrauch × Arbeitspreis + Grundpreis (14,49 € / Monat). Abschlag: 119 €.
-        5. Arbeitspreis auf 0 lassen = 31,2 ct/kWh.
-      grid_options:
-        columns: 12
-        rows: 4
-      card_mod:
-        style: |
-          ha-card { border-radius: 24px; }
 - title: Internet
   path: internet
   icon: mdi:wifi
