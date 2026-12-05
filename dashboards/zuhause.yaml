@@ -1401,7 +1401,184 @@ views:
           ha-markdown { --primary-text-color: #fff; color: #fff; }
       grid_options:
         columns: full
-        rows: 2
+        rows: 3
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Details
+      icon: mdi:thermometer
+    - type: markdown
+      content: |
+        ## 🌡️
+        # {{ state_attr('weather.met_no_50_9307675_6_6849922','dew_point') | round(1) }} °C
+        Taupunkt
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FF9A5A, #F0527A);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        ## 💧
+        # {{ state_attr('weather.met_no_50_9307675_6_6849922','humidity') }} %
+        Luftfeuchte
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #38BDF8, #2563EB);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        ## 💨
+        # {{ state_attr('weather.met_no_50_9307675_6_6849922','wind_speed') | round(0) }} km/h
+        Wind
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0D9488);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: "## \U0001F9ED\n# {{ ['N','NO','O','SO','S','SW','W','NW'][((state_attr('weather.met_no_50_9307675_6_6849922','wind_bearing') | float(0)) / 45) | round(0) | int % 8] }} \nWindrichtung\n"
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #A78BFA, #6D28D9);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        ## ⏲️
+        # {{ state_attr('weather.met_no_50_9307675_6_6849922','pressure') | round(0) }} hPa
+        Luftdruck
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FBBF24, #F59E0B);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        ## ☁️
+        # {{ state_attr('weather.met_no_50_9307675_6_6849922','cloud_coverage') }} %
+        Bewölkung
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #94A3B8, #475569);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: "## \U0001F576️\n# {{ state_attr('weather.met_no_50_9307675_6_6849922','uv_index') | round(1) }} \nUV-Index\n"
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #F472B6, #DB2777);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        ## 👁️
+        # {{ (state_attr('weather.met_no_50_9307675_6_6849922','visibility') | float(0) / 1000) | round(1) }} km
+        Sichtweite
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #2DD4BF, #0891B2);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set r = as_timestamp(state_attr('sun.sun','next_rising')) %}
+        {% set s = as_timestamp(state_attr('sun.sun','next_setting')) %}
+        ## 🌅 Sonne
+        **Aufgang** {{ r | timestamp_custom('%H:%M') }} Uhr<br>
+        **Untergang** {{ s | timestamp_custom('%H:%M') }} Uhr<br>
+        {{ '☀️ Tag' if is_state('sun.sun','above_horizon') else '🌙 Nacht' }}
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FDBA74, #EA580C);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 12
+        rows: 3
+  - type: grid
+    column_span: 2
+    cards:
     - type: weather-forecast
       entity: weather.met_no_50_9307675_6_6849922
       forecast_type: daily
