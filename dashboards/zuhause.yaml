@@ -1258,11 +1258,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: Kategorie wählen (antippen)
+      heading: اختر الفئة
       icon: mdi:shape
       heading_style: title
     - type: button
-      name: Obst
+      name: فواكه
       icon: mdi:food-apple
       icon_height: 34px
       show_state: false
@@ -1283,8 +1283,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Gemüse
+      name: خضروات
       icon: mdi:carrot
       icon_height: 34px
       show_state: false
@@ -1305,8 +1306,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Milch & Käse
+      name: ألبان وأجبان
       icon: mdi:cow
       icon_height: 34px
       show_state: false
@@ -1327,8 +1329,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Fleisch & Fisch
+      name: لحوم وأسماك
       icon: mdi:food-steak
       icon_height: 34px
       show_state: false
@@ -1349,8 +1352,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Brot & Backen
+      name: خبز ومخبوزات
       icon: mdi:baguette
       icon_height: 34px
       show_state: false
@@ -1371,8 +1375,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Getränke
+      name: مشروبات
       icon: mdi:cup-water
       icon_height: 34px
       show_state: false
@@ -1393,8 +1398,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Vorrat
+      name: مواد غذائية
       icon: mdi:rice
       icon_height: 34px
       show_state: false
@@ -1415,8 +1421,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Haushalt
+      name: مستلزمات المنزل
       icon: mdi:broom
       icon_height: 34px
       show_state: false
@@ -1437,8 +1444,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: Sila
+      name: سيلا
       icon: mdi:baby-face-outline
       icon_height: 34px
       show_state: false
@@ -1459,6 +1467,7 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
@@ -2753,7 +2762,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
-- title: Obst
+- title: فواكه
   path: einkauf-obst
   icon: mdi:food-apple
   type: sections
@@ -2765,11 +2774,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Obst: antippen = auf die Liste'
+      heading: فواكه · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍌 Bananen
+      name: 🍌 موز
       show_icon: false
       show_state: false
       tap_action:
@@ -2793,9 +2802,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍎 Äpfel
+      name: 🍎 تفاح
       show_icon: false
       show_state: false
       tap_action:
@@ -2819,9 +2828,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍊 Orangen
+      name: 🍊 برتقال
       show_icon: false
       show_state: false
       tap_action:
@@ -2845,9 +2854,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍇 Trauben
+      name: 🍇 عنب
       show_icon: false
       show_state: false
       tap_action:
@@ -2871,9 +2880,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍓 Erdbeeren
+      name: 🍓 فراولة
       show_icon: false
       show_state: false
       tap_action:
@@ -2897,9 +2906,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍐 Birnen
+      name: 🍐 كمثرى
       show_icon: false
       show_state: false
       tap_action:
@@ -2923,9 +2932,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍋 Zitronen
+      name: 🍋 ليمون
       show_icon: false
       show_state: false
       tap_action:
@@ -2949,9 +2958,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍉 Melone
+      name: 🍉 بطيخ
       show_icon: false
       show_state: false
       tap_action:
@@ -2975,9 +2984,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥝 Kiwi
+      name: 🥝 كيوي
       show_icon: false
       show_state: false
       tap_action:
@@ -3001,9 +3010,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍑 Mandarinen
+      name: 🍑 يوسفي
       show_icon: false
       show_state: false
       tap_action:
@@ -3027,9 +3036,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🫐 Blaubeeren
+      name: 🫐 توت أزرق
       show_icon: false
       show_state: false
       tap_action:
@@ -3053,9 +3062,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥭 Mango
+      name: 🥭 مانجو
       show_icon: false
       show_state: false
       tap_action:
@@ -3079,12 +3088,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -3096,7 +3105,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Gemüse
+- title: خضروات
   path: einkauf-gemuese
   icon: mdi:carrot
   type: sections
@@ -3108,11 +3117,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Gemüse: antippen = auf die Liste'
+      heading: خضروات · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍅 Tomaten
+      name: 🍅 طماطم
       show_icon: false
       show_state: false
       tap_action:
@@ -3136,9 +3145,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥒 Gurke
+      name: 🥒 خيار
       show_icon: false
       show_state: false
       tap_action:
@@ -3162,9 +3171,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🫑 Paprika
+      name: 🫑 فلفل
       show_icon: false
       show_state: false
       tap_action:
@@ -3188,9 +3197,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥕 Karotten
+      name: 🥕 جزر
       show_icon: false
       show_state: false
       tap_action:
@@ -3214,9 +3223,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥔 Kartoffeln
+      name: 🥔 بطاطس
       show_icon: false
       show_state: false
       tap_action:
@@ -3240,9 +3249,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧅 Zwiebeln
+      name: 🧅 بصل
       show_icon: false
       show_state: false
       tap_action:
@@ -3266,9 +3275,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥬 Salat
+      name: 🥬 خس
       show_icon: false
       show_state: false
       tap_action:
@@ -3292,9 +3301,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥦 Brokkoli
+      name: 🥦 بروكلي
       show_icon: false
       show_state: false
       tap_action:
@@ -3318,9 +3327,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧄 Knoblauch
+      name: 🧄 ثوم
       show_icon: false
       show_state: false
       tap_action:
@@ -3344,9 +3353,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍄 Pilze
+      name: 🍄 فطر
       show_icon: false
       show_state: false
       tap_action:
@@ -3370,9 +3379,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🌽 Mais
+      name: 🌽 ذرة
       show_icon: false
       show_state: false
       tap_action:
@@ -3396,9 +3405,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥑 Avocado
+      name: 🥑 أفوكادو
       show_icon: false
       show_state: false
       tap_action:
@@ -3422,12 +3431,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -3439,7 +3448,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Milch & Käse
+- title: ألبان وأجبان
   path: einkauf-milch-kaese
   icon: mdi:cow
   type: sections
@@ -3451,11 +3460,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Milch & Käse: antippen = auf die Liste'
+      heading: ألبان وأجبان · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🥛 Milch
+      name: 🥛 حليب
       show_icon: false
       show_state: false
       tap_action:
@@ -3479,9 +3488,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥣 Joghurt
+      name: 🥣 زبادي
       show_icon: false
       show_state: false
       tap_action:
@@ -3505,9 +3514,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧀 Käse
+      name: 🧀 جبنة
       show_icon: false
       show_state: false
       tap_action:
@@ -3531,9 +3540,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧈 Butter
+      name: 🧈 زبدة
       show_icon: false
       show_state: false
       tap_action:
@@ -3557,9 +3566,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍶 Quark
+      name: 🍶 كوارك
       show_icon: false
       show_state: false
       tap_action:
@@ -3583,9 +3592,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥛 Sahne
+      name: 🥛 كريمة
       show_icon: false
       show_state: false
       tap_action:
@@ -3609,9 +3618,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧀 Frischkäse
+      name: 🧀 جبنة كريمية
       show_icon: false
       show_state: false
       tap_action:
@@ -3635,9 +3644,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥚 Eier
+      name: 🥚 بيض
       show_icon: false
       show_state: false
       tap_action:
@@ -3661,12 +3670,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -3678,7 +3687,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Fleisch & Fisch
+- title: لحوم وأسماك
   path: einkauf-fleisch-fisch
   icon: mdi:food-steak
   type: sections
@@ -3690,11 +3699,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Fleisch & Fisch: antippen = auf die Liste'
+      heading: لحوم وأسماك · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍗 Hähnchen
+      name: 🍗 دجاج
       show_icon: false
       show_state: false
       tap_action:
@@ -3718,9 +3727,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥩 Hackfleisch
+      name: 🥩 لحم مفروم
       show_icon: false
       show_state: false
       tap_action:
@@ -3744,9 +3753,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🌭 Wurst
+      name: 🌭 نقانق
       show_icon: false
       show_state: false
       tap_action:
@@ -3770,9 +3779,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🐟 Lachs
+      name: 🐟 سلمون
       show_icon: false
       show_state: false
       tap_action:
@@ -3796,9 +3805,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🐟 Thunfisch
+      name: 🐟 تونة
       show_icon: false
       show_state: false
       tap_action:
@@ -3822,9 +3831,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥩 Steak
+      name: 🥩 ستيك
       show_icon: false
       show_state: false
       tap_action:
@@ -3848,9 +3857,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥓 Schinken
+      name: 🥓 لحم مقدد
       show_icon: false
       show_state: false
       tap_action:
@@ -3874,9 +3883,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍤 Garnelen
+      name: 🍤 روبيان
       show_icon: false
       show_state: false
       tap_action:
@@ -3900,12 +3909,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -3917,7 +3926,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Brot & Backen
+- title: خبز ومخبوزات
   path: einkauf-brot-backen
   icon: mdi:baguette
   type: sections
@@ -3929,11 +3938,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Brot & Backen: antippen = auf die Liste'
+      heading: خبز ومخبوزات · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍞 Brot
+      name: 🍞 خبز
       show_icon: false
       show_state: false
       tap_action:
@@ -3957,9 +3966,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥖 Brötchen
+      name: 🥖 خبز صغير
       show_icon: false
       show_state: false
       tap_action:
@@ -3983,9 +3992,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍞 Toast
+      name: 🍞 توست
       show_icon: false
       show_state: false
       tap_action:
@@ -4009,9 +4018,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🌾 Mehl
+      name: 🌾 طحين
       show_icon: false
       show_state: false
       tap_action:
@@ -4035,9 +4044,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍬 Zucker
+      name: 🍬 سكر
       show_icon: false
       show_state: false
       tap_action:
@@ -4061,9 +4070,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥐 Croissants
+      name: 🥐 كرواسون
       show_icon: false
       show_state: false
       tap_action:
@@ -4087,9 +4096,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧁 Backpulver
+      name: 🧁 بيكنج باودر
       show_icon: false
       show_state: false
       tap_action:
@@ -4113,9 +4122,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍫 Schokolade
+      name: 🍫 شوكولاتة
       show_icon: false
       show_state: false
       tap_action:
@@ -4139,12 +4148,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -4156,7 +4165,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Getränke
+- title: مشروبات
   path: einkauf-getraenke
   icon: mdi:cup-water
   type: sections
@@ -4168,11 +4177,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Getränke: antippen = auf die Liste'
+      heading: مشروبات · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 💧 Wasser
+      name: 💧 ماء
       show_icon: false
       show_state: false
       tap_action:
@@ -4196,9 +4205,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧃 Saft
+      name: 🧃 عصير
       show_icon: false
       show_state: false
       tap_action:
@@ -4222,9 +4231,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥤 Cola
+      name: 🥤 كولا
       show_icon: false
       show_state: false
       tap_action:
@@ -4248,9 +4257,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍵 Tee
+      name: 🍵 شاي
       show_icon: false
       show_state: false
       tap_action:
@@ -4274,9 +4283,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: ☕ Kaffee
+      name: ☕ قهوة
       show_icon: false
       show_state: false
       tap_action:
@@ -4300,9 +4309,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍋 Limonade
+      name: 🍋 ليموناضة
       show_icon: false
       show_state: false
       tap_action:
@@ -4326,9 +4335,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥛 Hafermilch
+      name: 🥛 حليب الشوفان
       show_icon: false
       show_state: false
       tap_action:
@@ -4352,9 +4361,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍺 Bier
+      name: 🫧 مياه غازية
       show_icon: false
       show_state: false
       tap_action:
@@ -4363,7 +4372,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Bier
+          item: Sprudel
       grid_options:
         columns: 6
         rows: 1
@@ -4378,12 +4387,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -4395,7 +4404,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Vorrat
+- title: مواد غذائية
   path: einkauf-vorrat
   icon: mdi:rice
   type: sections
@@ -4407,11 +4416,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Vorrat: antippen = auf die Liste'
+      heading: مواد غذائية · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍝 Nudeln
+      name: 🍝 معكرونة
       show_icon: false
       show_state: false
       tap_action:
@@ -4435,9 +4444,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍚 Reis
+      name: 🍚 أرز
       show_icon: false
       show_state: false
       tap_action:
@@ -4461,9 +4470,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🫒 Öl
+      name: 🫒 زيت
       show_icon: false
       show_state: false
       tap_action:
@@ -4487,9 +4496,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧂 Salz
+      name: 🧂 ملح
       show_icon: false
       show_state: false
       tap_action:
@@ -4513,9 +4522,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🌶️ Gewürze
+      name: 🌶️ بهارات
       show_icon: false
       show_state: false
       tap_action:
@@ -4539,9 +4548,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍅 Tomatensoße
+      name: 🍅 صلصة طماطم
       show_icon: false
       show_state: false
       tap_action:
@@ -4565,9 +4574,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥫 Konserven
+      name: 🥫 معلبات
       show_icon: false
       show_state: false
       tap_action:
@@ -4591,9 +4600,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥣 Müsli
+      name: 🥣 موسلي
       show_icon: false
       show_state: false
       tap_action:
@@ -4617,9 +4626,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍯 Honig
+      name: 🍯 عسل
       show_icon: false
       show_state: false
       tap_action:
@@ -4643,9 +4652,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥜 Nüsse
+      name: 🥜 مكسرات
       show_icon: false
       show_state: false
       tap_action:
@@ -4669,12 +4678,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -4686,7 +4695,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Haushalt
+- title: مستلزمات المنزل
   path: einkauf-haushalt
   icon: mdi:broom
   type: sections
@@ -4698,11 +4707,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Haushalt: antippen = auf die Liste'
+      heading: مستلزمات المنزل · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🧻 Toilettenpapier
+      name: 🧻 ورق تواليت
       show_icon: false
       show_state: false
       tap_action:
@@ -4726,9 +4735,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧴 Spülmittel
+      name: 🧴 سائل جلي
       show_icon: false
       show_state: false
       tap_action:
@@ -4752,9 +4761,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧺 Waschmittel
+      name: 🧺 منظف غسيل
       show_icon: false
       show_state: false
       tap_action:
@@ -4778,9 +4787,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🗑️ Müllbeutel
+      name: 🗑️ أكياس قمامة
       show_icon: false
       show_state: false
       tap_action:
@@ -4804,9 +4813,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧽 Küchenpapier
+      name: 🧽 مناديل مطبخ
       show_icon: false
       show_state: false
       tap_action:
@@ -4830,9 +4839,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧼 Seife
+      name: 🧼 صابون
       show_icon: false
       show_state: false
       tap_action:
@@ -4856,9 +4865,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🪥 Zahnpasta
+      name: 🪥 معجون أسنان
       show_icon: false
       show_state: false
       tap_action:
@@ -4882,9 +4891,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧴 Shampoo
+      name: 🧴 شامبو
       show_icon: false
       show_state: false
       tap_action:
@@ -4908,9 +4917,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🔋 Batterien
+      name: 🔋 بطاريات
       show_icon: false
       show_state: false
       tap_action:
@@ -4934,9 +4943,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 💡 Glühbirne
+      name: 💡 لمبة
       show_icon: false
       show_state: false
       tap_action:
@@ -4960,12 +4969,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
@@ -4977,7 +4986,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
-- title: Sila
+- title: سيلا
   path: einkauf-sila
   icon: mdi:baby-face-outline
   type: sections
@@ -4989,11 +4998,11 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: 'Sila: antippen = auf die Liste'
+      heading: سيلا · اضغط للإضافة
       icon: mdi:plus-circle
       heading_style: title
     - type: button
-      name: 🍪 Kekse
+      name: 🍪 بسكويت
       show_icon: false
       show_state: false
       tap_action:
@@ -5017,9 +5026,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥣 Kinderjoghurt
+      name: 🥣 زبادي أطفال
       show_icon: false
       show_state: false
       tap_action:
@@ -5043,9 +5052,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍼 Fruchtquetschies
+      name: 🍼 أكياس فواكه
       show_icon: false
       show_state: false
       tap_action:
@@ -5069,9 +5078,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🥣 Müsli
+      name: 🥣 موسلي
       show_icon: false
       show_state: false
       tap_action:
@@ -5095,9 +5104,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍝 Nudeln
+      name: 🍝 معكرونة
       show_icon: false
       show_state: false
       tap_action:
@@ -5121,9 +5130,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧻 Feuchttücher
+      name: 🧻 مناديل مبللة
       show_icon: false
       show_state: false
       tap_action:
@@ -5147,9 +5156,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🧸 Überraschung
+      name: 🧸 مفاجأة
       show_icon: false
       show_state: false
       tap_action:
@@ -5173,9 +5182,9 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
     - type: button
-      name: 🍎 Obst-Snack
+      name: 🍎 وجبة فواكه خفيفة
       show_icon: false
       show_state: false
       tap_action:
@@ -5199,12 +5208,12 @@ views:
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-          ha-card { font-size: 18px; }
+          ha-card { font-size: 20px; }
   - type: grid
     column_span: 2
     cards:
     - type: heading
-      heading: Einkaufsliste
+      heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
     - type: todo-list
