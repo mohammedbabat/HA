@@ -763,6 +763,9 @@ views:
     - type: tile
       entity: binary_sensor.workday_sensor_de
       name: Arbeitstag
+  visible:
+  - user: ebbe49d05dd448fda91bbd4b9c409e43
+  - user: 076ea147d0e04c0695c02e2f416a553d
 - title: Tablet
   path: tablet
   icon: mdi:tablet-dashboard
@@ -1321,6 +1324,8 @@ views:
     - *id002
     - *id003
     - *id004
+  visible:
+  - user: 03f203eece904f9fbc34d69a643e5ac0
 - title: Einkauf SiSa Home
   path: einkauf
   icon: mdi:cart
@@ -1360,3 +1365,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; }
+  visible:
+  - user: ebbe49d05dd448fda91bbd4b9c409e43
+  - user: 076ea147d0e04c0695c02e2f416a553d
+  - user: 03f203eece904f9fbc34d69a643e5ac0
