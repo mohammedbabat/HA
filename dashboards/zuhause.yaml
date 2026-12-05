@@ -1477,7 +1477,7 @@ views:
       heading_style: title
     - type: todo-list
       entity: todo.zuhause
-      title: Einkaufsliste
+      title: قائمة التسوق
       hide_completed: false
       grid_options:
         columns: full
@@ -2778,6 +2778,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍌 موز
       show_icon: false
       show_state: false
@@ -2787,7 +2809,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Bananen
+          item: موز
       grid_options:
         columns: 6
         rows: 1
@@ -2813,7 +2835,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Äpfel
+          item: تفاح
       grid_options:
         columns: 6
         rows: 1
@@ -2839,7 +2861,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Orangen
+          item: برتقال
       grid_options:
         columns: 6
         rows: 1
@@ -2865,7 +2887,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Trauben
+          item: عنب
       grid_options:
         columns: 6
         rows: 1
@@ -2891,7 +2913,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Erdbeeren
+          item: فراولة
       grid_options:
         columns: 6
         rows: 1
@@ -2917,7 +2939,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Birnen
+          item: كمثرى
       grid_options:
         columns: 6
         rows: 1
@@ -2943,7 +2965,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Zitronen
+          item: ليمون
       grid_options:
         columns: 6
         rows: 1
@@ -2969,7 +2991,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Melone
+          item: بطيخ
       grid_options:
         columns: 6
         rows: 1
@@ -2995,7 +3017,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Kiwi
+          item: كيوي
       grid_options:
         columns: 6
         rows: 1
@@ -3021,7 +3043,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Mandarinen
+          item: يوسفي
       grid_options:
         columns: 6
         rows: 1
@@ -3047,7 +3069,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Blaubeeren
+          item: توت أزرق
       grid_options:
         columns: 6
         rows: 1
@@ -3073,7 +3095,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Mango
+          item: مانجو
       grid_options:
         columns: 6
         rows: 1
@@ -3096,6 +3118,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -3105,6 +3128,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: خضروات
   path: einkauf-gemuese
   icon: mdi:carrot
@@ -3121,6 +3166,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍅 طماطم
       show_icon: false
       show_state: false
@@ -3130,7 +3197,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Tomaten
+          item: طماطم
       grid_options:
         columns: 6
         rows: 1
@@ -3156,7 +3223,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Gurke
+          item: خيار
       grid_options:
         columns: 6
         rows: 1
@@ -3182,7 +3249,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Paprika
+          item: فلفل
       grid_options:
         columns: 6
         rows: 1
@@ -3208,7 +3275,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Karotten
+          item: جزر
       grid_options:
         columns: 6
         rows: 1
@@ -3234,7 +3301,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Kartoffeln
+          item: بطاطس
       grid_options:
         columns: 6
         rows: 1
@@ -3260,7 +3327,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Zwiebeln
+          item: بصل
       grid_options:
         columns: 6
         rows: 1
@@ -3286,7 +3353,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Salat
+          item: خس
       grid_options:
         columns: 6
         rows: 1
@@ -3312,7 +3379,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Brokkoli
+          item: بروكلي
       grid_options:
         columns: 6
         rows: 1
@@ -3338,7 +3405,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Knoblauch
+          item: ثوم
       grid_options:
         columns: 6
         rows: 1
@@ -3364,7 +3431,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Pilze
+          item: فطر
       grid_options:
         columns: 6
         rows: 1
@@ -3390,7 +3457,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Mais
+          item: ذرة
       grid_options:
         columns: 6
         rows: 1
@@ -3416,7 +3483,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Avocado
+          item: أفوكادو
       grid_options:
         columns: 6
         rows: 1
@@ -3439,6 +3506,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -3448,6 +3516,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: ألبان وأجبان
   path: einkauf-milch-kaese
   icon: mdi:cow
@@ -3464,6 +3554,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🥛 حليب
       show_icon: false
       show_state: false
@@ -3473,7 +3585,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Milch
+          item: حليب
       grid_options:
         columns: 6
         rows: 1
@@ -3499,7 +3611,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Joghurt
+          item: زبادي
       grid_options:
         columns: 6
         rows: 1
@@ -3525,7 +3637,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Käse
+          item: جبنة
       grid_options:
         columns: 6
         rows: 1
@@ -3551,7 +3663,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Butter
+          item: زبدة
       grid_options:
         columns: 6
         rows: 1
@@ -3577,7 +3689,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Quark
+          item: كوارك
       grid_options:
         columns: 6
         rows: 1
@@ -3603,7 +3715,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Sahne
+          item: كريمة
       grid_options:
         columns: 6
         rows: 1
@@ -3629,7 +3741,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Frischkäse
+          item: جبنة كريمية
       grid_options:
         columns: 6
         rows: 1
@@ -3655,7 +3767,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Eier
+          item: بيض
       grid_options:
         columns: 6
         rows: 1
@@ -3678,6 +3790,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -3687,6 +3800,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: لحوم وأسماك
   path: einkauf-fleisch-fisch
   icon: mdi:food-steak
@@ -3703,6 +3838,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍗 دجاج
       show_icon: false
       show_state: false
@@ -3712,7 +3869,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Hähnchen
+          item: دجاج
       grid_options:
         columns: 6
         rows: 1
@@ -3738,7 +3895,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Hackfleisch
+          item: لحم مفروم
       grid_options:
         columns: 6
         rows: 1
@@ -3764,7 +3921,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Wurst
+          item: نقانق
       grid_options:
         columns: 6
         rows: 1
@@ -3790,7 +3947,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Lachs
+          item: سلمون
       grid_options:
         columns: 6
         rows: 1
@@ -3816,7 +3973,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Thunfisch
+          item: تونة
       grid_options:
         columns: 6
         rows: 1
@@ -3842,7 +3999,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Steak
+          item: ستيك
       grid_options:
         columns: 6
         rows: 1
@@ -3868,7 +4025,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Schinken
+          item: لحم مقدد
       grid_options:
         columns: 6
         rows: 1
@@ -3894,7 +4051,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Garnelen
+          item: روبيان
       grid_options:
         columns: 6
         rows: 1
@@ -3917,6 +4074,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -3926,6 +4084,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: خبز ومخبوزات
   path: einkauf-brot-backen
   icon: mdi:baguette
@@ -3942,6 +4122,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍞 خبز
       show_icon: false
       show_state: false
@@ -3951,7 +4153,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Brot
+          item: خبز
       grid_options:
         columns: 6
         rows: 1
@@ -3977,7 +4179,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Brötchen
+          item: خبز صغير
       grid_options:
         columns: 6
         rows: 1
@@ -4003,7 +4205,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Toast
+          item: توست
       grid_options:
         columns: 6
         rows: 1
@@ -4029,7 +4231,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Mehl
+          item: طحين
       grid_options:
         columns: 6
         rows: 1
@@ -4055,7 +4257,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Zucker
+          item: سكر
       grid_options:
         columns: 6
         rows: 1
@@ -4081,7 +4283,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Croissants
+          item: كرواسون
       grid_options:
         columns: 6
         rows: 1
@@ -4107,7 +4309,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Backpulver
+          item: بيكنج باودر
       grid_options:
         columns: 6
         rows: 1
@@ -4133,7 +4335,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Schokolade
+          item: شوكولاتة
       grid_options:
         columns: 6
         rows: 1
@@ -4156,6 +4358,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -4165,6 +4368,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: مشروبات
   path: einkauf-getraenke
   icon: mdi:cup-water
@@ -4181,6 +4406,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 💧 ماء
       show_icon: false
       show_state: false
@@ -4190,7 +4437,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Wasser
+          item: ماء
       grid_options:
         columns: 6
         rows: 1
@@ -4216,7 +4463,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Saft
+          item: عصير
       grid_options:
         columns: 6
         rows: 1
@@ -4242,7 +4489,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Cola
+          item: كولا
       grid_options:
         columns: 6
         rows: 1
@@ -4268,7 +4515,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Tee
+          item: شاي
       grid_options:
         columns: 6
         rows: 1
@@ -4294,7 +4541,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Kaffee
+          item: قهوة
       grid_options:
         columns: 6
         rows: 1
@@ -4320,7 +4567,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Limonade
+          item: ليموناضة
       grid_options:
         columns: 6
         rows: 1
@@ -4346,7 +4593,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Hafermilch
+          item: حليب الشوفان
       grid_options:
         columns: 6
         rows: 1
@@ -4372,7 +4619,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Sprudel
+          item: مياه غازية
       grid_options:
         columns: 6
         rows: 1
@@ -4395,6 +4642,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -4404,6 +4652,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: مواد غذائية
   path: einkauf-vorrat
   icon: mdi:rice
@@ -4420,6 +4690,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍝 معكرونة
       show_icon: false
       show_state: false
@@ -4429,7 +4721,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Nudeln
+          item: معكرونة
       grid_options:
         columns: 6
         rows: 1
@@ -4455,7 +4747,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Reis
+          item: أرز
       grid_options:
         columns: 6
         rows: 1
@@ -4481,7 +4773,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Öl
+          item: زيت
       grid_options:
         columns: 6
         rows: 1
@@ -4507,7 +4799,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Salz
+          item: ملح
       grid_options:
         columns: 6
         rows: 1
@@ -4533,7 +4825,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Gewürze
+          item: بهارات
       grid_options:
         columns: 6
         rows: 1
@@ -4559,7 +4851,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Tomatensoße
+          item: صلصة طماطم
       grid_options:
         columns: 6
         rows: 1
@@ -4585,7 +4877,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Konserven
+          item: معلبات
       grid_options:
         columns: 6
         rows: 1
@@ -4611,7 +4903,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Müsli
+          item: موسلي
       grid_options:
         columns: 6
         rows: 1
@@ -4637,7 +4929,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Honig
+          item: عسل
       grid_options:
         columns: 6
         rows: 1
@@ -4663,7 +4955,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Nüsse
+          item: مكسرات
       grid_options:
         columns: 6
         rows: 1
@@ -4686,6 +4978,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -4695,6 +4988,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: مستلزمات المنزل
   path: einkauf-haushalt
   icon: mdi:broom
@@ -4711,6 +5026,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🧻 ورق تواليت
       show_icon: false
       show_state: false
@@ -4720,7 +5057,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Toilettenpapier
+          item: ورق تواليت
       grid_options:
         columns: 6
         rows: 1
@@ -4746,7 +5083,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Spülmittel
+          item: سائل جلي
       grid_options:
         columns: 6
         rows: 1
@@ -4772,7 +5109,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Waschmittel
+          item: منظف غسيل
       grid_options:
         columns: 6
         rows: 1
@@ -4798,7 +5135,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Müllbeutel
+          item: أكياس قمامة
       grid_options:
         columns: 6
         rows: 1
@@ -4824,7 +5161,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Küchenpapier
+          item: مناديل مطبخ
       grid_options:
         columns: 6
         rows: 1
@@ -4850,7 +5187,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Seife
+          item: صابون
       grid_options:
         columns: 6
         rows: 1
@@ -4876,7 +5213,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Zahnpasta
+          item: معجون أسنان
       grid_options:
         columns: 6
         rows: 1
@@ -4902,7 +5239,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Shampoo
+          item: شامبو
       grid_options:
         columns: 6
         rows: 1
@@ -4928,7 +5265,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Batterien
+          item: بطاريات
       grid_options:
         columns: 6
         rows: 1
@@ -4954,7 +5291,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Glühbirne
+          item: لمبة
       grid_options:
         columns: 6
         rows: 1
@@ -4977,6 +5314,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -4986,6 +5324,28 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
 - title: سيلا
   path: einkauf-sila
   icon: mdi:baby-face-outline
@@ -5002,6 +5362,28 @@ views:
       icon: mdi:plus-circle
       heading_style: title
     - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
+    - type: button
       name: 🍪 بسكويت
       show_icon: false
       show_state: false
@@ -5011,7 +5393,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Kekse
+          item: بسكويت
       grid_options:
         columns: 6
         rows: 1
@@ -5037,7 +5419,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Kinderjoghurt
+          item: زبادي أطفال
       grid_options:
         columns: 6
         rows: 1
@@ -5063,7 +5445,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Fruchtquetschies
+          item: أكياس فواكه
       grid_options:
         columns: 6
         rows: 1
@@ -5089,7 +5471,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Müsli
+          item: موسلي
       grid_options:
         columns: 6
         rows: 1
@@ -5115,7 +5497,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Nudeln
+          item: معكرونة
       grid_options:
         columns: 6
         rows: 1
@@ -5141,7 +5523,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Feuchttücher
+          item: مناديل مبللة
       grid_options:
         columns: 6
         rows: 1
@@ -5167,7 +5549,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Überraschung
+          item: مفاجأة
       grid_options:
         columns: 6
         rows: 1
@@ -5193,7 +5575,7 @@ views:
         target:
           entity_id: todo.zuhause
         data:
-          item: Obst-Snack
+          item: وجبة فواكه خفيفة
       grid_options:
         columns: 6
         rows: 1
@@ -5216,6 +5598,7 @@ views:
       heading: قائمة التسوق
       icon: mdi:cart
       heading_style: title
+      title: قائمة التسوق
     - type: todo-list
       entity: todo.zuhause
       title: Einkaufsliste
@@ -5225,3 +5608,25 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; --primary-color: #1FA855; --mdc-theme-primary: #1FA855; }
+    - type: button
+      name: رجوع · Zurück zum Hauptmenü
+      icon: mdi:arrow-left-bold
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /zuhause-wall/einkauf
+      grid_options:
+        columns: full
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #64748B, #334155);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          ha-card { font-size: 20px; }
