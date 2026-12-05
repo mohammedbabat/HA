@@ -1611,19 +1611,16 @@ views:
     cards:
     - type: markdown
       content: |
-        {% set a = ["2027-01-06|Gelbe Tonne", "2027-01-11|Hausm\u00fcll", "2027-01-13|Biotonne", "2027-01-20|Gelbe Tonne", "2027-01-20|Gr\u00fcnabfuhr", "2027-01-25|Hausm\u00fcll", "2027-01-26|Blaue Tonne", "2027-01-27|Biotonne", "2027-02-03|Gelbe Tonne", "2027-02-09|Hausm\u00fcll", "2027-02-11|Biotonne", "2027-02-17|Gelbe Tonne", "2027-02-22|Hausm\u00fcll", "2027-02-23|Blaue Tonne", "2027-02-24|Biotonne", "2027-03-03|Gelbe Tonne", "2027-03-08|Hausm\u00fcll", "2027-03-10|Biotonne", "2027-03-13|Schadstoffmobil", "2027-03-15|Gr\u00fcnabfuhr", "2027-03-17|Gelbe Tonne", "2027-03-22|Hausm\u00fcll", "2027-03-23|Blaue Tonne", "2027-03-24|Biotonne", "2027-04-01|Gelbe Tonne", "2027-04-05|Hausm\u00fcll", "2027-04-07|Biotonne", "2027-04-14|Biotonne", "2027-04-14|Gelbe Tonne", "2027-04-19|Hausm\u00fcll", "2027-04-20|Blaue Tonne", "2027-04-21|Biotonne", "2027-04-28|Biotonne", "2027-04-28|Gelbe Tonne", "2027-05-03|Hausm\u00fcll", "2027-05-05|Biotonne", "2027-05-08|Schadstoffmobil", "2027-05-12|Biotonne", "2027-05-12|Gelbe Tonne", "2027-05-18|Hausm\u00fcll", "2027-05-19|Blaue Tonne", "2027-05-20|Biotonne", "2027-05-26|Biotonne", "2027-05-26|Gelbe Tonne", "2027-05-31|Hausm\u00fcll", "2027-06-02|Biotonne", "2027-06-09|Biotonne", "2027-06-09|Gelbe Tonne", "2027-06-12|Schadstoffmobil", "2027-06-14|Hausm\u00fcll", "2027-06-15|Blaue Tonne", "2027-06-16|Biotonne", "2027-06-23|Biotonne", "2027-06-23|Gelbe Tonne", "2027-06-28|Hausm\u00fcll", "2027-06-30|Biotonne", "2027-07-07|Biotonne", "2027-07-07|Gelbe Tonne", "2027-07-12|Hausm\u00fcll", "2027-07-13|Blaue Tonne", "2027-07-14|Biotonne", "2027-07-21|Biotonne", "2027-07-21|Gelbe Tonne", "2027-07-26|Hausm\u00fcll", "2027-07-28|Biotonne", "2027-08-04|Biotonne", "2027-08-04|Gelbe Tonne", "2027-08-09|Hausm\u00fcll", "2027-08-10|Blaue Tonne", "2027-08-11|Biotonne", "2027-08-14|Schadstoffmobil", "2027-08-18|Biotonne", "2027-08-18|Gelbe Tonne", "2027-08-23|Hausm\u00fcll", "2027-08-25|Biotonne", "2027-08-27|Gr\u00fcnabfuhr", "2027-09-01|Biotonne", "2027-09-01|Gelbe Tonne", "2027-09-06|Hausm\u00fcll", "2027-09-07|Blaue Tonne", "2027-09-08|Biotonne", "2027-09-15|Biotonne", "2027-09-15|Gelbe Tonne", "2027-09-18|Schadstoffmobil", "2027-09-20|Hausm\u00fcll", "2027-09-22|Biotonne", "2027-09-29|Biotonne", "2027-09-29|Gelbe Tonne", "2027-10-04|Hausm\u00fcll", "2027-10-05|Blaue Tonne", "2027-10-06|Biotonne", "2027-10-13|Biotonne", "2027-10-13|Gelbe Tonne", "2027-10-16|Gr\u00fcnabfuhr", "2027-10-18|Hausm\u00fcll", "2027-10-20|Biotonne", "2027-10-27|Biotonne", "2027-10-27|Gelbe Tonne", "2027-11-02|Hausm\u00fcll", "2027-11-03|Blaue Tonne", "2027-11-04|Biotonne", "2027-11-10|Biotonne", "2027-11-10|Gelbe Tonne", "2027-11-13|Gr\u00fcnabfuhr", "2027-11-13|Schadstoffmobil", "2027-11-15|Hausm\u00fcll", "2027-11-17|Biotonne", "2027-11-24|Biotonne", "2027-11-24|Gelbe Tonne", "2027-11-29|Hausm\u00fcll", "2027-11-30|Blaue Tonne", "2027-12-01|Biotonne", "2027-12-08|Gelbe Tonne", "2027-12-13|Hausm\u00fcll", "2027-12-15|Biotonne", "2027-12-22|Gelbe Tonne", "2027-12-27|Hausm\u00fcll", "2027-12-28|Blaue Tonne", "2027-12-29|Biotonne"] %}
-        {% set t = now().date().isoformat() %}
+        {% set a = ["2026-01-07|Gelbe Tonne", "2026-01-12|Hausm\u00fcll", "2026-01-14|Biotonne", "2026-01-26|Hausm\u00fcll", "2026-01-27|Blaue Tonne", "2026-01-28|Biotonne", "2026-02-04|Gelbe Tonne", "2026-02-09|Hausm\u00fcll", "2026-02-11|Biotonne", "2026-02-19|Gelbe Tonne", "2026-02-23|Hausm\u00fcll", "2026-02-24|Blaue Tonne", "2026-02-25|Biotonne", "2026-03-04|Gelbe Tonne", "2026-03-09|Hausm\u00fcll", "2026-03-11|Biotonne", "2026-03-14|Schadstoffmobil", "2026-03-16|Gr\u00fcnabfuhr", "2026-03-18|Gelbe Tonne", "2026-03-23|Hausm\u00fcll", "2026-03-24|Blaue Tonne", "2026-03-25|Biotonne", "2026-04-01|Gelbe Tonne", "2026-04-07|Hausm\u00fcll", "2026-04-09|Biotonne", "2026-04-15|Biotonne", "2026-04-15|Gelbe Tonne", "2026-04-20|Hausm\u00fcll", "2026-04-21|Blaue Tonne", "2026-04-22|Biotonne", "2026-04-29|Biotonne", "2026-04-29|Gelbe Tonne", "2026-05-04|Hausm\u00fcll", "2026-05-06|Biotonne", "2026-05-09|Schadstoffmobil", "2026-05-13|Biotonne", "2026-05-13|Gelbe Tonne", "2026-05-18|Hausm\u00fcll", "2026-05-19|Blaue Tonne", "2026-05-20|Biotonne", "2026-05-28|Biotonne", "2026-05-28|Gelbe Tonne", "2026-06-01|Hausm\u00fcll", "2026-06-03|Biotonne", "2026-06-10|Biotonne", "2026-06-10|Gelbe Tonne", "2026-06-13|Schadstoffmobil", "2026-06-15|Hausm\u00fcll", "2026-06-16|Blaue Tonne", "2026-06-17|Biotonne", "2026-06-24|Biotonne", "2026-06-24|Gelbe Tonne", "2026-06-29|Hausm\u00fcll", "2026-07-01|Biotonne", "2026-07-08|Biotonne", "2026-07-08|Gelbe Tonne", "2026-07-13|Hausm\u00fcll", "2026-07-14|Blaue Tonne", "2026-07-15|Biotonne", "2026-07-22|Biotonne", "2026-07-22|Gelbe Tonne", "2026-07-27|Hausm\u00fcll", "2026-07-29|Biotonne", "2026-08-05|Biotonne", "2026-08-05|Gelbe Tonne", "2026-08-10|Hausm\u00fcll", "2026-08-11|Blaue Tonne", "2026-08-12|Biotonne", "2026-08-15|Schadstoffmobil", "2026-08-19|Biotonne", "2026-08-19|Gelbe Tonne", "2026-08-24|Hausm\u00fcll", "2026-08-26|Biotonne", "2026-08-28|Gr\u00fcnabfuhr", "2026-09-02|Biotonne", "2026-09-02|Gelbe Tonne", "2026-09-07|Hausm\u00fcll", "2026-09-08|Blaue Tonne", "2026-09-09|Biotonne", "2026-09-16|Biotonne", "2026-09-16|Gelbe Tonne", "2026-09-19|Schadstoffmobil", "2026-09-21|Hausm\u00fcll", "2026-09-23|Biotonne", "2026-09-30|Biotonne", "2026-09-30|Gelbe Tonne", "2026-10-05|Hausm\u00fcll", "2026-10-06|Blaue Tonne", "2026-10-07|Biotonne", "2026-10-14|Biotonne", "2026-10-14|Gelbe Tonne", "2026-10-17|Gr\u00fcnabfuhr", "2026-10-19|Hausm\u00fcll", "2026-10-21|Biotonne", "2026-10-28|Biotonne", "2026-10-28|Gelbe Tonne", "2026-11-02|Hausm\u00fcll", "2026-11-03|Blaue Tonne", "2026-11-04|Biotonne", "2026-11-11|Biotonne", "2026-11-11|Gelbe Tonne", "2026-11-14|Gr\u00fcnabfuhr", "2026-11-14|Schadstoffmobil", "2026-11-16|Hausm\u00fcll", "2026-11-18|Biotonne", "2026-11-25|Biotonne", "2026-11-25|Gelbe Tonne", "2026-11-30|Hausm\u00fcll", "2026-12-01|Blaue Tonne", "2026-12-02|Biotonne", "2026-12-09|Gelbe Tonne", "2026-12-14|Hausm\u00fcll", "2026-12-16|Biotonne", "2026-12-22|Gelbe Tonne", "2026-12-28|Hausm\u00fcll", "2026-12-29|Blaue Tonne", "2026-12-30|Biotonne", "2027-01-06|Gelbe Tonne", "2027-01-11|Hausm\u00fcll", "2027-01-13|Biotonne", "2027-01-20|Gelbe Tonne", "2027-01-20|Gr\u00fcnabfuhr", "2027-01-25|Hausm\u00fcll", "2027-01-26|Blaue Tonne", "2027-01-27|Biotonne", "2027-02-03|Gelbe Tonne", "2027-02-09|Hausm\u00fcll", "2027-02-11|Biotonne", "2027-02-17|Gelbe Tonne", "2027-02-22|Hausm\u00fcll", "2027-02-23|Blaue Tonne", "2027-02-24|Biotonne", "2027-03-03|Gelbe Tonne", "2027-03-08|Hausm\u00fcll", "2027-03-10|Biotonne", "2027-03-13|Schadstoffmobil", "2027-03-15|Gr\u00fcnabfuhr", "2027-03-17|Gelbe Tonne", "2027-03-22|Hausm\u00fcll", "2027-03-23|Blaue Tonne", "2027-03-24|Biotonne", "2027-04-01|Gelbe Tonne", "2027-04-05|Hausm\u00fcll", "2027-04-07|Biotonne", "2027-04-14|Biotonne", "2027-04-14|Gelbe Tonne", "2027-04-19|Hausm\u00fcll", "2027-04-20|Blaue Tonne", "2027-04-21|Biotonne", "2027-04-28|Biotonne", "2027-04-28|Gelbe Tonne", "2027-05-03|Hausm\u00fcll", "2027-05-05|Biotonne", "2027-05-08|Schadstoffmobil", "2027-05-12|Biotonne", "2027-05-12|Gelbe Tonne", "2027-05-18|Hausm\u00fcll", "2027-05-19|Blaue Tonne", "2027-05-20|Biotonne", "2027-05-26|Biotonne", "2027-05-26|Gelbe Tonne", "2027-05-31|Hausm\u00fcll", "2027-06-02|Biotonne", "2027-06-09|Biotonne", "2027-06-09|Gelbe Tonne", "2027-06-12|Schadstoffmobil", "2027-06-14|Hausm\u00fcll", "2027-06-15|Blaue Tonne", "2027-06-16|Biotonne", "2027-06-23|Biotonne", "2027-06-23|Gelbe Tonne", "2027-06-28|Hausm\u00fcll", "2027-06-30|Biotonne", "2027-07-07|Biotonne", "2027-07-07|Gelbe Tonne", "2027-07-12|Hausm\u00fcll", "2027-07-13|Blaue Tonne", "2027-07-14|Biotonne", "2027-07-21|Biotonne", "2027-07-21|Gelbe Tonne", "2027-07-26|Hausm\u00fcll", "2027-07-28|Biotonne", "2027-08-04|Biotonne", "2027-08-04|Gelbe Tonne", "2027-08-09|Hausm\u00fcll", "2027-08-10|Blaue Tonne", "2027-08-11|Biotonne", "2027-08-14|Schadstoffmobil", "2027-08-18|Biotonne", "2027-08-18|Gelbe Tonne", "2027-08-23|Hausm\u00fcll", "2027-08-25|Biotonne", "2027-08-27|Gr\u00fcnabfuhr", "2027-09-01|Biotonne", "2027-09-01|Gelbe Tonne", "2027-09-06|Hausm\u00fcll", "2027-09-07|Blaue Tonne", "2027-09-08|Biotonne", "2027-09-15|Biotonne", "2027-09-15|Gelbe Tonne", "2027-09-18|Schadstoffmobil", "2027-09-20|Hausm\u00fcll", "2027-09-22|Biotonne", "2027-09-29|Biotonne", "2027-09-29|Gelbe Tonne", "2027-10-04|Hausm\u00fcll", "2027-10-05|Blaue Tonne", "2027-10-06|Biotonne", "2027-10-13|Biotonne", "2027-10-13|Gelbe Tonne", "2027-10-16|Gr\u00fcnabfuhr", "2027-10-18|Hausm\u00fcll", "2027-10-20|Biotonne", "2027-10-27|Biotonne", "2027-10-27|Gelbe Tonne", "2027-11-02|Hausm\u00fcll", "2027-11-03|Blaue Tonne", "2027-11-04|Biotonne", "2027-11-10|Biotonne", "2027-11-10|Gelbe Tonne", "2027-11-13|Gr\u00fcnabfuhr", "2027-11-13|Schadstoffmobil", "2027-11-15|Hausm\u00fcll", "2027-11-17|Biotonne", "2027-11-24|Biotonne", "2027-11-24|Gelbe Tonne", "2027-11-29|Hausm\u00fcll", "2027-11-30|Blaue Tonne", "2027-12-01|Biotonne", "2027-12-08|Gelbe Tonne", "2027-12-13|Hausm\u00fcll", "2027-12-15|Biotonne", "2027-12-22|Gelbe Tonne", "2027-12-27|Hausm\u00fcll", "2027-12-28|Blaue Tonne", "2027-12-29|Biotonne"] %}
         {% set tm = (now().date() + timedelta(days=1)).isoformat() %}
-        {% set n = a | select('ge', t) | list %}
+        {% set td = now().date().isoformat() %}
         {% set em = {"Hausmüll": "🗑️", "Biotonne": "🍂", "Gelbe Tonne": "🟨", "Blaue Tonne": "📰", "Grünabfuhr": "🌿", "Schadstoffmobil": "⚠️"} %}
         # 🗑️ Müllabfuhr Bergheim
-        {% if t < '2027-01-01' %}
-        Der Plan 2027 beginnt am 01.01.2027. Dezember 2026 ist noch nicht eingetragen.
-        {% else %}
         {% set tm_items = a | select('match', tm) | list %}
+        {% set td_items = a | select('match', td) | list %}
+        {% if td_items %}**📣 Heute:** {% for i in td_items %}{{ em[i.split('|')[1]] }} {{ i.split('|')[1] }}{{ ', ' if not loop.last }}{% endfor %}<br>{% endif %}
         {% if tm_items %}**⏰ Morgen raus (ab 6:00 Uhr):** {% for i in tm_items %}{{ em[i.split('|')[1]] }} {{ i.split('|')[1] }}{{ ', ' if not loop.last }}{% endfor %}
         {% else %}Morgen ist keine Abholung.{% endif %}
-        {% endif %}
       card_mod:
         style: |
           ha-card {
@@ -1640,15 +1637,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-01-11", "2027-01-25", "2027-02-09", "2027-02-22", "2027-03-08", "2027-03-22", "2027-04-05", "2027-04-19", "2027-05-03", "2027-05-18", "2027-05-31", "2027-06-14", "2027-06-28", "2027-07-12", "2027-07-26", "2027-08-09", "2027-08-23", "2027-09-06", "2027-09-20", "2027-10-04", "2027-10-18", "2027-11-02", "2027-11-15", "2027-11-29", "2027-12-13", "2027-12-27"] %}
+        {% set l = ["2026-01-12", "2026-01-26", "2026-02-09", "2026-02-23", "2026-03-09", "2026-03-23", "2026-04-07", "2026-04-20", "2026-05-04", "2026-05-18", "2026-06-01", "2026-06-15", "2026-06-29", "2026-07-13", "2026-07-27", "2026-08-10", "2026-08-24", "2026-09-07", "2026-09-21", "2026-10-05", "2026-10-19", "2026-11-02", "2026-11-16", "2026-11-30", "2026-12-14", "2026-12-28", "2027-01-11", "2027-01-25", "2027-02-09", "2027-02-22", "2027-03-08", "2027-03-22", "2027-04-05", "2027-04-19", "2027-05-03", "2027-05-18", "2027-05-31", "2027-06-14", "2027-06-28", "2027-07-12", "2027-07-26", "2027-08-09", "2027-08-23", "2027-09-06", "2027-09-20", "2027-10-04", "2027-10-18", "2027-11-02", "2027-11-15", "2027-11-29", "2027-12-13", "2027-12-27"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## 🗑️
         **Hausmüll**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1671,15 +1665,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-01-13", "2027-01-27", "2027-02-11", "2027-02-24", "2027-03-10", "2027-03-24", "2027-04-07", "2027-04-14", "2027-04-21", "2027-04-28", "2027-05-05", "2027-05-12", "2027-05-20", "2027-05-26", "2027-06-02", "2027-06-09", "2027-06-16", "2027-06-23", "2027-06-30", "2027-07-07", "2027-07-14", "2027-07-21", "2027-07-28", "2027-08-04", "2027-08-11", "2027-08-18", "2027-08-25", "2027-09-01", "2027-09-08", "2027-09-15", "2027-09-22", "2027-09-29", "2027-10-06", "2027-10-13", "2027-10-20", "2027-10-27", "2027-11-04", "2027-11-10", "2027-11-17", "2027-11-24", "2027-12-01", "2027-12-15", "2027-12-29"] %}
+        {% set l = ["2026-01-14", "2026-01-28", "2026-02-11", "2026-02-25", "2026-03-11", "2026-03-25", "2026-04-09", "2026-04-15", "2026-04-22", "2026-04-29", "2026-05-06", "2026-05-13", "2026-05-20", "2026-05-28", "2026-06-03", "2026-06-10", "2026-06-17", "2026-06-24", "2026-07-01", "2026-07-08", "2026-07-15", "2026-07-22", "2026-07-29", "2026-08-05", "2026-08-12", "2026-08-19", "2026-08-26", "2026-09-02", "2026-09-09", "2026-09-16", "2026-09-23", "2026-09-30", "2026-10-07", "2026-10-14", "2026-10-21", "2026-10-28", "2026-11-04", "2026-11-11", "2026-11-18", "2026-11-25", "2026-12-02", "2026-12-16", "2026-12-30", "2027-01-13", "2027-01-27", "2027-02-11", "2027-02-24", "2027-03-10", "2027-03-24", "2027-04-07", "2027-04-14", "2027-04-21", "2027-04-28", "2027-05-05", "2027-05-12", "2027-05-20", "2027-05-26", "2027-06-02", "2027-06-09", "2027-06-16", "2027-06-23", "2027-06-30", "2027-07-07", "2027-07-14", "2027-07-21", "2027-07-28", "2027-08-04", "2027-08-11", "2027-08-18", "2027-08-25", "2027-09-01", "2027-09-08", "2027-09-15", "2027-09-22", "2027-09-29", "2027-10-06", "2027-10-13", "2027-10-20", "2027-10-27", "2027-11-04", "2027-11-10", "2027-11-17", "2027-11-24", "2027-12-01", "2027-12-15", "2027-12-29"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## 🍂
         **Biotonne**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1702,15 +1693,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-01-06", "2027-01-20", "2027-02-03", "2027-02-17", "2027-03-03", "2027-03-17", "2027-04-01", "2027-04-14", "2027-04-28", "2027-05-12", "2027-05-26", "2027-06-09", "2027-06-23", "2027-07-07", "2027-07-21", "2027-08-04", "2027-08-18", "2027-09-01", "2027-09-15", "2027-09-29", "2027-10-13", "2027-10-27", "2027-11-10", "2027-11-24", "2027-12-08", "2027-12-22"] %}
+        {% set l = ["2026-01-07", "2026-02-04", "2026-02-19", "2026-03-04", "2026-03-18", "2026-04-01", "2026-04-15", "2026-04-29", "2026-05-13", "2026-05-28", "2026-06-10", "2026-06-24", "2026-07-08", "2026-07-22", "2026-08-05", "2026-08-19", "2026-09-02", "2026-09-16", "2026-09-30", "2026-10-14", "2026-10-28", "2026-11-11", "2026-11-25", "2026-12-09", "2026-12-22", "2027-01-06", "2027-01-20", "2027-02-03", "2027-02-17", "2027-03-03", "2027-03-17", "2027-04-01", "2027-04-14", "2027-04-28", "2027-05-12", "2027-05-26", "2027-06-09", "2027-06-23", "2027-07-07", "2027-07-21", "2027-08-04", "2027-08-18", "2027-09-01", "2027-09-15", "2027-09-29", "2027-10-13", "2027-10-27", "2027-11-10", "2027-11-24", "2027-12-08", "2027-12-22"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## 🟨
         **Gelbe Tonne**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1733,15 +1721,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-01-26", "2027-02-23", "2027-03-23", "2027-04-20", "2027-05-19", "2027-06-15", "2027-07-13", "2027-08-10", "2027-09-07", "2027-10-05", "2027-11-03", "2027-11-30", "2027-12-28"] %}
+        {% set l = ["2026-01-27", "2026-02-24", "2026-03-24", "2026-04-21", "2026-05-19", "2026-06-16", "2026-07-14", "2026-08-11", "2026-09-08", "2026-10-06", "2026-11-03", "2026-12-01", "2026-12-29", "2027-01-26", "2027-02-23", "2027-03-23", "2027-04-20", "2027-05-19", "2027-06-15", "2027-07-13", "2027-08-10", "2027-09-07", "2027-10-05", "2027-11-03", "2027-11-30", "2027-12-28"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## 📰
         **Blaue Tonne**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1764,15 +1749,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-01-20", "2027-03-15", "2027-08-27", "2027-10-16", "2027-11-13"] %}
+        {% set l = ["2026-03-16", "2026-08-28", "2026-10-17", "2026-11-14", "2027-01-20", "2027-03-15", "2027-08-27", "2027-10-16", "2027-11-13"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## 🌿
         **Grünabfuhr**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1795,15 +1777,12 @@ views:
         rows: 3
     - type: markdown
       content: |
-        {% set l = ["2027-03-13", "2027-05-08", "2027-06-12", "2027-08-14", "2027-09-18", "2027-11-13"] %}
+        {% set l = ["2026-03-14", "2026-05-09", "2026-06-13", "2026-08-15", "2026-09-19", "2026-11-14", "2027-03-13", "2027-05-08", "2027-06-12", "2027-08-14", "2027-09-18", "2027-11-13"] %}
         {% set t = now().date().isoformat() %}
         {% set n = l | select('ge', t) | list %}
         ## ⚠️
         **Schadstoffmobil**
-        {% if t < '2027-01-01' %}
-        # {{ as_datetime(n[0]).strftime('%d.%m.') }}
-        Plan 2027
-        {% elif n %}
+        {% if n %}
         {% set dt = as_datetime(n[0]).date() %}{% set k = (dt - now().date()).days %}
         # {{ ['Mo','Di','Mi','Do','Fr','Sa','So'][dt.weekday()] }}, {{ dt.strftime('%d.%m.') }}
         {{ 'HEUTE' if k == 0 else 'MORGEN' if k == 1 else 'in ' ~ k ~ ' Tagen' }}
@@ -1829,7 +1808,7 @@ views:
         ### ℹ️ Infos
         Bereitstellung ab **6:00 Uhr**<br>Schadstoffmobil 14–15 Uhr, Herbergerstraße / Marktplatz<br>📞 Sperrmüll 02271 60 71 17 · Stadtwerke 02271 60 71 0 · Abfallberatung 02271 60 71 241
 
-        Quadrath-Ichendorf · Plan 2027
+        Quadrath-Ichendorf · Plan 2026 + 2027
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
