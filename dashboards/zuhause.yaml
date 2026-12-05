@@ -1365,7 +1365,60 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; }
-  visible:
+  visible: &id005
   - user: ebbe49d05dd448fda91bbd4b9c409e43
   - user: 076ea147d0e04c0695c02e2f416a553d
   - user: 03f203eece904f9fbc34d69a643e5ac0
+- title: Wetter
+  path: wetter
+  icon: mdi:weather-partly-cloudy
+  type: sections
+  max_columns: 2
+  visible: *id005
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: markdown
+      content: |
+        {% set w = states('weather.met_no_50_9307675_6_6849922') %}
+        {% set t = state_attr('weather.met_no_50_9307675_6_6849922','temperature') %}
+        {% set ic = {'sunny':'☀️','clear-night':'🌙','partlycloudy':'⛅','cloudy':'☁️','rainy':'🌧️','pouring':'🌧️','snowy':'❄️','snowy-rainy':'🌨️','fog':'🌫️','windy':'💨','lightning':'⛈️','lightning-rainy':'⛈️','hail':'🌨️'} %}
+        {% set tx = {'sunny':'Sonnig','clear-night':'Klar','partlycloudy':'Teils bewölkt','cloudy':'Bewölkt','rainy':'Regen','pouring':'Starkregen','snowy':'Schnee','snowy-rainy':'Schneeregen','fog':'Nebel','windy':'Windig','lightning':'Gewitter','lightning-rainy':'Gewitter','hail':'Hagel'} %}
+        # {{ ic.get(w,'🌡️') }} {{ t }} °C
+        **{{ tx.get(w,w) }}** · Bergheim<br>
+        💧 {{ state_attr('weather.met_no_50_9307675_6_6849922','humidity') }} % · 💨 {{ state_attr('weather.met_no_50_9307675_6_6849922','wind_speed') }} km/h
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 28px;
+            background: linear-gradient(120deg, #4FACFE, #2563EB);
+            box-shadow: 0 10px 28px rgba(37,99,235,.3);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; }
+      grid_options:
+        columns: full
+        rows: 2
+    - type: weather-forecast
+      entity: weather.met_no_50_9307675_6_6849922
+      forecast_type: daily
+      show_current: false
+      show_forecast: true
+      grid_options:
+        columns: full
+      card_mod:
+        style: |
+          ha-card { border-radius: 28px; }
+    - type: weather-forecast
+      entity: weather.met_no_50_9307675_6_6849922
+      forecast_type: hourly
+      show_current: false
+      show_forecast: true
+      grid_options:
+        columns: full
+      card_mod:
+        style: |
+          ha-card { border-radius: 28px; }
