@@ -763,9 +763,6 @@ views:
     - type: tile
       entity: binary_sensor.workday_sensor_de
       name: Arbeitstag
-    - type: tile
-      entity: todo.zuhause
-      name: Einkauf & ToDo
 - title: Tablet
   path: tablet
   icon: mdi:tablet-dashboard
@@ -1324,7 +1321,7 @@ views:
     - *id002
     - *id003
     - *id004
-- title: Einkauf
+- title: Einkauf SiSa Home
   path: einkauf
   icon: mdi:cart
   type: sections
@@ -1339,7 +1336,7 @@ views:
         rows: 1
       content: |
         {% set n = states('todo.zuhause') | int(0) %}
-        ## 🛒 Einkauf
+        ## 🛒 Einkauf SiSa Home
         {% if n == 0 %}Die Liste ist leer.{% else %}**{{ n }}** {{ 'Artikel' if n != 1 else 'Artikel' }} auf der Liste{% endif %}
       card_mod:
         style: |
@@ -1356,7 +1353,7 @@ views:
     cards:
     - type: todo-list
       entity: todo.zuhause
-      title: Einkaufsliste (Bring!)
+      title: Einkauf SiSa Home
       hide_completed: false
       grid_options:
         columns: full
