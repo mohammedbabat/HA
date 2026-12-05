@@ -1756,7 +1756,7 @@ views:
         # {{ '%.3f' | format(ns.best) }} €
         {{ ns.name }}
         {% else %}
-        Keine Daten
+        Keine Daten (Tankstelle zu)
         {% endif %}
       grid_options:
         columns: 4
@@ -1782,7 +1782,7 @@ views:
         # {{ '%.3f' | format(ns.best) }} €
         {{ ns.name }}
         {% else %}
-        Keine Daten
+        Keine Daten (Tankstelle zu)
         {% endif %}
       grid_options:
         columns: 4
@@ -1808,7 +1808,7 @@ views:
         # {{ '%.3f' | format(ns.best) }} €
         {{ ns.name }}
         {% else %}
-        Keine Daten
+        Keine Daten (Tankstelle zu)
         {% endif %}
       grid_options:
         columns: 4
@@ -1882,29 +1882,6 @@ views:
       grid_options:
         columns: 12
         rows: 5
-      card_mod:
-        style: |
-          ha-card { border-radius: 24px; }
-  - type: grid
-    column_span: 2
-    cards:
-    - type: heading
-      heading: Öffnungsstatus
-      icon: mdi:store-clock
-      heading_style: title
-    - type: markdown
-      content: |
-        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
-        ## 🏪 Alle Tankstellen-Entitäten
-        {% set bs = integration_entities('tankerkoenig') | select('match','binary_sensor\\.') | list %}
-        {% for b in bs %}{{ '🟢 geöffnet' if is_state(b,'on') else '🔴 zu' if is_state(b,'off') else '⚪ ' ~ states(b) }} · {{ state_attr(b,'friendly_name') }}<br>
-        {% endfor %}
-        {% if bs | length == 0 %}Keine Öffnungsstatus-Sensoren gefunden (Tankerkönig-Integration prüfen).{% endif %}
-        {% if ents | length == 0 %}⚠️ Es wurden keine Preis-Sensoren gefunden. In HA: Einstellungen → Geräte & Dienste → Tankerkönig → Stationen prüfen.{% endif %}
-        Daten: Tankerkönig · 🟩 günstig · 🟥 teuer
-      grid_options:
-        columns: 12
-        rows: 4
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
