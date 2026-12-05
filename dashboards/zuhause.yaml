@@ -2081,7 +2081,7 @@ views:
       icon: mdi:calendar-star
     - type: markdown
       content: |
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## 📆 Vertragsjahr ab 01.02.2026
@@ -2110,7 +2110,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## ⚡
@@ -2137,7 +2137,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## 💶
@@ -2164,7 +2164,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## 📈
@@ -2191,7 +2191,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## 💰
@@ -2218,7 +2218,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## 📅
@@ -2245,7 +2245,7 @@ views:
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set j = 29537 %}
         {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
         {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}{% set dy = 365 %}
         ## ⚖️
@@ -2290,13 +2290,34 @@ views:
       entities:
       - entity: input_number.strom_stand_aktuell
       - entity: input_number.strom_stand_monatsanfang
-      - entity: input_number.strom_stand_jahresanfang
       - entity: input_number.strom_preis
       grid_options:
         columns: 12
       card_mod:
         style: |
           ha-card { border-radius: 24px; }
+    - type: button
+      name: Eintragung speichern
+      icon: mdi:content-save
+      icon_height: 44px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.strom_ablesung_speichern
+      grid_options:
+        columns: 12
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0F766E);
+            color: #fff;
+            --primary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 44px; }
     - type: markdown
       content: |
         ### 🗒️ Meine Eintragungen
@@ -2315,9 +2336,9 @@ views:
     - type: markdown
       content: |
         ### ℹ️ So geht es
-        1. **Am Monatsersten** den Zählerstand ablesen und bei *Zählerstand Monatsanfang* eintragen.
-        2. **Zwischendurch** den aktuellen Stand bei *Zählerstand aktuell* eintragen, Verbrauch und Kosten rechnen sich selbst.
-        3. **Einmal im Jahr** (1. Januar) den Stand bei *Zählerstand Vertragsbeginn* eintragen, dann zeigt die Karte „Jahr“ Verbrauch von 4.000 kWh.
+        1. **Zählerstand aktuell** am Zähler ablesen und oben eintragen, dann den grünen Knopf **„Eintragung speichern“** drücken. Er schreibt Datum und Stand in die Liste.
+        2. **Am Monatsersten** den Stand zusätzlich bei *Zählerstand Monatsanfang* eintragen.
+        3. Das Vertragsjahr rechnet ab **29537 kWh** (01.02.2026), das ist fest eingestellt.
         4. Kosten = Verbrauch × Arbeitspreis + Grundpreis (14,49 € / Monat). Abschlag: 119 €.
         5. Arbeitspreis auf 0 lassen = 31,2 ct/kWh.
       grid_options:
