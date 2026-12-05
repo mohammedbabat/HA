@@ -1,0 +1,17 @@
+# Einkauf: gewählte Kategorie (steuert, welche Artikel im Dashboard aufklappen)
+input_select:
+  einkauf_kategorie:
+    name: Einkauf Kategorie
+    icon: mdi:cart
+    initial: Keine
+    options:
+      - Keine
+      - Obst
+      - Gemüse
+      - Milch & Käse
+      - Fleisch & Fisch
+      - Brot & Backen
+      - Getränke
+      - Vorrat
+      - Haushalt
+      - Sila

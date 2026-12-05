@@ -1258,87 +1258,9 @@ views:
     column_span: 2
     cards:
     - type: heading
-      heading: Schnell hinzufügen (antippen)
-      icon: mdi:plus-circle
+      heading: Kategorie wählen
+      icon: mdi:shape
       heading_style: title
-    - type: button
-      name: Milch
-      icon: mdi:cow
-      icon_height: 34px
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: todo.add_item
-        target:
-          entity_id: todo.zuhause
-        data:
-          item: Milch
-      grid_options:
-        columns: 6
-        rows: 2
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #38BDF8, #2563EB);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-    - type: button
-      name: Brot
-      icon: mdi:baguette
-      icon_height: 34px
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: todo.add_item
-        target:
-          entity_id: todo.zuhause
-        data:
-          item: Brot
-      grid_options:
-        columns: 6
-        rows: 2
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #FBBF24, #EA580C);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-    - type: button
-      name: Eier
-      icon: mdi:egg
-      icon_height: 34px
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: todo.add_item
-        target:
-          entity_id: todo.zuhause
-        data:
-          item: Eier
-      grid_options:
-        columns: 6
-        rows: 2
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #FDE047, #F59E0B);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
     - type: button
       name: Obst
       icon: mdi:food-apple
@@ -1346,25 +1268,28 @@ views:
       show_state: false
       tap_action:
         action: perform-action
-        perform_action: todo.add_item
+        perform_action: input_select.select_option
         target:
-          entity_id: todo.zuhause
+          entity_id: input_select.einkauf_kategorie
         data:
-          item: Obst
+          option: Obst
       grid_options:
         columns: 6
         rows: 2
       card_mod:
         style: |
           ha-card {
-            border-radius: 24px;
+            border-radius: 22px;
             background: linear-gradient(135deg, #F472B6, #DB2777);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
             color: #fff;
             --primary-text-color: #fff;
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Obst') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
     - type: button
       name: Gemüse
       icon: mdi:carrot
@@ -1372,103 +1297,2712 @@ views:
       show_state: false
       tap_action:
         action: perform-action
-        perform_action: todo.add_item
+        perform_action: input_select.select_option
         target:
-          entity_id: todo.zuhause
+          entity_id: input_select.einkauf_kategorie
         data:
-          item: Gemüse
+          option: Gemüse
       grid_options:
         columns: 6
         rows: 2
       card_mod:
         style: |
           ha-card {
-            border-radius: 24px;
+            border-radius: 22px;
             background: linear-gradient(135deg, #4ADE80, #15803D);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
             color: #fff;
             --primary-text-color: #fff;
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Gemüse') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
     - type: button
-      name: Wasser
-      icon: mdi:water
+      name: Milch & Käse
+      icon: mdi:cow
       icon_height: 34px
       show_state: false
       tap_action:
         action: perform-action
-        perform_action: todo.add_item
+        perform_action: input_select.select_option
         target:
-          entity_id: todo.zuhause
+          entity_id: input_select.einkauf_kategorie
         data:
-          item: Wasser
+          option: Milch & Käse
       grid_options:
         columns: 6
         rows: 2
       card_mod:
         style: |
           ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #2DD4BF, #0891B2);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            border-radius: 22px;
+            background: linear-gradient(135deg, #38BDF8, #2563EB);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
             color: #fff;
             --primary-text-color: #fff;
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Milch & Käse') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
     - type: button
-      name: Käse
-      icon: mdi:cheese
-      icon_height: 34px
-      show_state: false
-      tap_action:
-        action: perform-action
-        perform_action: todo.add_item
-        target:
-          entity_id: todo.zuhause
-        data:
-          item: Käse
-      grid_options:
-        columns: 6
-        rows: 2
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #FACC15, #CA8A04);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
-    - type: button
-      name: Fleisch
+      name: Fleisch & Fisch
       icon: mdi:food-steak
       icon_height: 34px
       show_state: false
       tap_action:
         action: perform-action
-        perform_action: todo.add_item
+        perform_action: input_select.select_option
         target:
-          entity_id: todo.zuhause
+          entity_id: input_select.einkauf_kategorie
         data:
-          item: Fleisch
+          option: Fleisch & Fisch
       grid_options:
         columns: 6
         rows: 2
       card_mod:
         style: |
           ha-card {
-            border-radius: 24px;
+            border-radius: 22px;
             background: linear-gradient(135deg, #FB7185, #BE123C);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
             color: #fff;
             --primary-text-color: #fff;
             --secondary-text-color: #fff;
           }
           ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Fleisch & Fisch') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+    - type: button
+      name: Brot & Backen
+      icon: mdi:baguette
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: input_select.select_option
+        target:
+          entity_id: input_select.einkauf_kategorie
+        data:
+          option: Brot & Backen
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #FBBF24, #EA580C);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Brot & Backen') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+    - type: button
+      name: Getränke
+      icon: mdi:cup-water
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: input_select.select_option
+        target:
+          entity_id: input_select.einkauf_kategorie
+        data:
+          option: Getränke
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #2DD4BF, #0891B2);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Getränke') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+    - type: button
+      name: Vorrat
+      icon: mdi:rice
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: input_select.select_option
+        target:
+          entity_id: input_select.einkauf_kategorie
+        data:
+          option: Vorrat
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #A78BFA, #6D28D9);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Vorrat') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+    - type: button
+      name: Haushalt
+      icon: mdi:broom
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: input_select.select_option
+        target:
+          entity_id: input_select.einkauf_kategorie
+        data:
+          option: Haushalt
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #94A3B8, #475569);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Haushalt') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+    - type: button
+      name: Sila
+      icon: mdi:baby-face-outline
+      icon_height: 34px
+      show_state: false
+      tap_action:
+        action: perform-action
+        perform_action: input_select.select_option
+        target:
+          entity_id: input_select.einkauf_kategorie
+        data:
+          option: Sila
+      grid_options:
+        columns: 6
+        rows: 2
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #FB923C, #EA580C);
+            box-shadow: 0 6px 18px rgba(0,0,0,.18);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+          {% if is_state('input_select.einkauf_kategorie', 'Sila') %}
+          ha-card { outline: 4px solid rgba(0,0,0,.35); transform: scale(1.04); }
+          {% endif %}
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Obst
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍌 Bananen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Bananen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍎 Äpfel
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Äpfel
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍊 Orangen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Orangen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍇 Trauben
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Trauben
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍓 Erdbeeren
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Erdbeeren
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍐 Birnen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Birnen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍋 Zitronen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Zitronen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍉 Melone
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Melone
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥝 Kiwi
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Kiwi
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍑 Mandarinen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Mandarinen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🫐 Blaubeeren
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Blaubeeren
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥭 Mango
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Mango
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #F472B6, #DB2777);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Obst: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Gemüse
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍅 Tomaten
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Tomaten
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥒 Gurke
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Gurke
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🫑 Paprika
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Paprika
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥕 Karotten
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Karotten
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥔 Kartoffeln
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Kartoffeln
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧅 Zwiebeln
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Zwiebeln
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥬 Salat
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Salat
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥦 Brokkoli
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Brokkoli
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧄 Knoblauch
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Knoblauch
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍄 Pilze
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Pilze
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🌽 Mais
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Mais
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥑 Avocado
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Avocado
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #4ADE80, #15803D);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Gemüse: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Milch & Käse
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🥛 Milch
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Milch
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥣 Joghurt
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Joghurt
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧀 Käse
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Käse
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧈 Butter
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Butter
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍶 Quark
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Quark
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥛 Sahne
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Sahne
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧀 Frischkäse
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Frischkäse
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥚 Eier
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Eier
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #38BDF8, #2563EB);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Milch & Käse: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Fleisch & Fisch
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍗 Hähnchen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Hähnchen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥩 Hackfleisch
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Hackfleisch
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🌭 Wurst
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Wurst
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🐟 Lachs
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Lachs
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🐟 Thunfisch
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Thunfisch
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥩 Steak
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Steak
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥓 Schinken
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Schinken
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍤 Garnelen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Garnelen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB7185, #BE123C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Fleisch & Fisch: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Brot & Backen
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍞 Brot
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Brot
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥖 Brötchen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Brötchen
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍞 Toast
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Toast
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🌾 Mehl
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Mehl
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍬 Zucker
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Zucker
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥐 Croissants
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Croissants
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧁 Backpulver
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Backpulver
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍫 Schokolade
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Schokolade
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FBBF24, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Brot & Backen: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Getränke
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 💧 Wasser
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Wasser
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧃 Saft
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Saft
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥤 Cola
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Cola
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍵 Tee
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Tee
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ☕ Kaffee
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Kaffee
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍋 Limonade
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Limonade
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥛 Hafermilch
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Hafermilch
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍺 Bier
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Bier
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #2DD4BF, #0891B2);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Getränke: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Vorrat
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍝 Nudeln
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Nudeln
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍚 Reis
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Reis
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🫒 Öl
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Öl
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧂 Salz
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Salz
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🌶️ Gewürze
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Gewürze
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍅 Tomatensoße
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Tomatensoße
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥫 Konserven
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Konserven
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥣 Müsli
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Müsli
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍯 Honig
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Honig
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥜 Nüsse
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Nüsse
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #A78BFA, #6D28D9);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Vorrat: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Haushalt
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🧻 Toilettenpapier
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Toilettenpapier
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧴 Spülmittel
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Spülmittel
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧺 Waschmittel
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Waschmittel
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🗑️ Müllbeutel
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Müllbeutel
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧽 Küchenpapier
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Küchenpapier
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧼 Seife
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Seife
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🪥 Zahnpasta
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Zahnpasta
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧴 Shampoo
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Shampoo
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🔋 Batterien
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Batterien
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 💡 Glühbirne
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Glühbirne
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #94A3B8, #475569);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Haushalt: antippen = auf die Liste'
+      grid_options:
+        columns: full
+  - type: grid
+    column_span: 2
+    cards:
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: input_select.einkauf_kategorie
+        state: Sila
+      card:
+        type: grid
+        columns: 4
+        square: false
+        cards:
+        - type: button
+          name: 🍪 Kekse
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Kekse
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥣 Kinderjoghurt
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Kinderjoghurt
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍼 Fruchtquetschies
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Fruchtquetschies
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🥣 Müsli
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Müsli
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍝 Nudeln
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Nudeln
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧻 Feuchttücher
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Feuchttücher
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🧸 Überraschung
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Überraschung
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: 🍎 Obst-Snack
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: todo.add_item
+            target:
+              entity_id: todo.zuhause
+            data:
+              item: Obst-Snack
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card {
+                border-radius: 22px;
+                background: linear-gradient(135deg, #FB923C, #EA580C);
+                box-shadow: 0 6px 18px rgba(0,0,0,.18);
+                color: #fff;
+                --primary-text-color: #fff;
+                --secondary-text-color: #fff;
+              }
+              ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 34px; }
+              ha-card { font-size: 17px; }
+        - type: button
+          name: ✖ Schließen
+          show_icon: false
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: input_select.select_option
+            target:
+              entity_id: input_select.einkauf_kategorie
+            data:
+              option: Keine
+          grid_options:
+            columns: 6
+            rows: 1
+          card_mod:
+            style: |
+              ha-card { border-radius: 22px; background: #E2E8F0; color: #334155; --primary-text-color: #334155; }
+        title: 'Sila: antippen = auf die Liste'
+      grid_options:
+        columns: full
   - type: grid
     column_span: 2
     cards:
