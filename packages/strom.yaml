@@ -18,7 +18,7 @@ input_number:
     mode: box
     unit_of_measurement: kWh
   strom_stand_jahresanfang:
-    name: Zählerstand 1. Januar
+    name: Zählerstand Vertragsbeginn (1.2.)
     icon: mdi:calendar-star
     min: 0
     max: 9999999
@@ -75,5 +75,5 @@ template:
         state: >
           {% set p = states('input_number.strom_preis') | float(0) %}
           {% set p = p if p > 0 else 0.312 %}
-          {% set tage = now().timetuple().tm_yday %}
+          {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}
           {{ (states('sensor.stromverbrauch_jahr') | float(0) * p + 173.93 * tage / 365) | round(2) }}
