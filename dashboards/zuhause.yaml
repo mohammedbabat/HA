@@ -1925,32 +1925,9 @@ views:
             color: #fff;
           }
           ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
-    - type: markdown
-      content: |
-        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
-        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
-        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
-        ## 📆 Jahr {{ now().year }}
-        {% if j <= 0 %}Bitte *Zählerstand 1. Januar* eintragen.{% else %}
-        # {{ v | round(0) | int }} von 4.000 kWh
-        {% set pct = ([[(v / 4000 * 100), 0] | max, 100] | min) %}{% set n = (pct / 10) | round | int %}{{ '🟦' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
-        Kosten bisher **{{ k | round(2) }} €** von 1.422 € Abschlag<br>
-        Prognose Jahresende **{{ (v / tage * dy) | round(0) | int }} kWh**{{ ' 🟢' if (v / tage * dy) <= 4000 else ' 🔴 über Plan' }}
-        {% endif %}
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #38BDF8, #1D4ED8);
-            box-shadow: 0 8px 22px rgba(0,0,0,.18);
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-            color: #fff;
-          }
-          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
-      grid_options:
-        columns: full
-        rows: 4
+    - type: heading
+      heading: Pro Monat
+      icon: mdi:calendar-month
     - type: markdown
       content: |
         {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
@@ -2093,6 +2070,213 @@ views:
         green: 0
         yellow: 100
         red: 119
+      grid_options:
+        columns: 12
+        rows: 4
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: heading
+      heading: Pro Jahr
+      icon: mdi:calendar-star
+    - type: markdown
+      content: |
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## 📆 Jahr {{ now().year }}
+        {% if j <= 0 %}Bitte *Zählerstand 1. Januar* eintragen.{% else %}
+        # {{ v | round(0) | int }} von 4.000 kWh
+        {% set pct = ([[(v / 4000 * 100), 0] | max, 100] | min) %}{% set n = (pct / 10) | round | int %}{{ '🟦' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
+        Kosten bisher **{{ k | round(2) }} €** von 1.422 € Abschlag<br>
+        Prognose Jahresende **{{ (v / tage * dy) | round(0) | int }} kWh**{{ ' 🟢' if (v / tage * dy) <= 4000 else ' 🔴 über Plan' }}
+        {% endif %}
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #38BDF8, #1D4ED8);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: full
+        rows: 4
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## ⚡
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ v | round(0) | int }} kWh
+        {% endif %}
+        Verbrauch Jahr
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FBBF24, #EA580C);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## 💶
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ k | round(2) }} €
+        {% endif %}
+        Kosten Jahr bisher
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #F472B6, #DB2777);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## 📈
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ (v / tage * dy) | round(0) | int }} kWh
+        {% endif %}
+        Prognose Jahresende
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #A78BFA, #6D28D9);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## 💰
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ (v / tage * dy * p + 173.93) | round(2) }} €
+        {% endif %}
+        Prognose Kosten Jahr
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #38BDF8, #1D4ED8);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## 📅
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ (v / tage * 30.4) | round(0) | int }} kWh
+        {% endif %}
+        Ø pro Monat
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #94A3B8, #475569);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set j = states('input_number.strom_stand_jahresanfang') | float(0) %}
+        {% set v = states('sensor.stromverbrauch_jahr') | float(0) %}{% set k = states('sensor.stromkosten_jahr') | float(0) %}
+        {% set tage = now().timetuple().tm_yday %}{% set dy = 366 if (now().year % 4 == 0) else 365 %}
+        ## ⚖️
+        {% if j <= 0 %}
+        # –
+        {% else %}
+        # {{ (1422 * tage / dy - k) | round(2) }} € (+ = gespart)
+        {% endif %}
+        Jahr vs. Abschlag 1.422 €
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0F766E);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: gauge
+      entity: sensor.stromkosten_jahr
+      name: Kosten Jahr bisher (Abschlag bis heute)
+      min: 0
+      max: 1500
+      needle: true
+      severity:
+        green: 0
+        yellow: 1100
+        red: 1422
       grid_options:
         columns: 12
         rows: 4
