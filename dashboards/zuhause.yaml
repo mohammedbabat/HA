@@ -2088,6 +2088,8 @@ views:
         {% if j <= 0 %}Bitte *Zählerstand Vertragsbeginn* eintragen (29537).{% else %}
         # {{ v | round(0) | int }} von 4.000 kWh
         {% set pct = ([[(v / 4000 * 100), 0] | max, 100] | min) %}{% set n = (pct / 10) | round | int %}{{ '🟦' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
+        📍 Start 01.02.2026: **{{ j | round(1) }} kWh** → heute: **{{ states('input_number.strom_stand_aktuell') | float(0) | round(1) }} kWh**<br>
+        Ø **{{ (v / tage) | round(1) }} kWh** pro Tag · {{ tage }} Tage<br>
         Kosten bisher **{{ k | round(2) }} €** von 1.422 € Abschlag<br>
         Prognose Jahresende **{{ (v / tage * dy) | round(0) | int }} kWh**{{ ' 🟢' if (v / tage * dy) <= 4000 else ' 🔴 über Plan' }}
         {% endif %}

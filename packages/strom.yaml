@@ -19,6 +19,7 @@ input_number:
     unit_of_measurement: kWh
   strom_stand_jahresanfang:
     name: Zählerstand Vertragsbeginn (1.2.)
+    initial: 29537
     icon: mdi:calendar-star
     min: 0
     max: 9999999
