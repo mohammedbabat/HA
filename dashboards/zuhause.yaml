@@ -615,148 +615,6 @@ views:
             {% endif %}
           }
           ha-state-icon, ha-icon { --mdc-icon-size: 40px; color: #fff !important; }
-    - &id003
-      type: markdown
-      content: |
-        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
-        ## ⛽ Tanken
-        {% for fuel in ['Super E10', 'Super', 'Diesel'] %}
-        {% set ns = namespace(items=[]) %}
-        {% for e in ents %}
-        {% set n = state_attr(e, 'friendly_name') or '' %}
-        {% if n.endswith(fuel) and states(e) | is_number %}
-        {% set ns.items = ns.items + [[states(e) | float, n | replace(' ' ~ fuel, '')]] %}
-        {% endif %}
-        {% endfor %}
-        {% set items = ns.items | sort %}
-        {% if items %}
-        {% set lo = items[0][0] %}{% set hi = items[-1][0] %}
-        **{{ fuel }}**
-
-        {% for it in items %}
-        {% set many = items | length > 1 %}
-        {% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}
-        {% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}
-        {{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
-        {% endfor %}
-
-        {% endif %}
-        {% endfor %}
-        🟩 günstig · 🟥 teuer
-    - &id004
-      type: markdown
-      content: |
-        {% set v = states('sensor.stromverbrauch_monat') %}
-        {% set k = states('sensor.stromkosten_monat') %}
-        {% set a = states('input_number.strom_stand_aktuell') | float(0) %}
-        {% set m = states('input_number.strom_stand_monatsanfang') | float(0) %}
-        ## ⚡ Strom · Monat
-        {% if m <= 0 or a < m %}
-        Bitte unten den **Zählerstand Monatsanfang** und den **aktuellen Zählerstand** eintragen.
-        {% elif v | is_number and k | is_number %}
-        # {{ v | float | round(1) }} kWh
-        {% set pct = ([[(k | float / 119 * 100), 0] | max, 100] | min) %}
-        {% set n = (pct / 10) | round | int %}
-        {{ '🟧' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
-
-        Kosten **{{ k | float | round(2) }} €** von 119 € Abschlag · {{ '🟢' if k | float <= 119 else '🔴' }} {{ (119 - k | float) | round(2) }} €
-        {% endif %}
-    - type: entities
-      entities:
-      - entity: input_number.strom_stand_aktuell
-      - entity: input_number.strom_stand_monatsanfang
-      - entity: input_number.strom_preis
-    - type: heading
-      heading: Internet
-      icon: mdi:speedometer
-    - type: button
-      entity: sensor.info_speedtest_download
-      name: Download
-      icon: mdi:download
-      icon_height: 36px
-      show_state: true
-      grid_options:
-        columns: 4
-        rows: 2
-      hold_action:
-        action: more-info
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 22px;
-            background: linear-gradient(135deg, #4facfe, #2979FF);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-    - type: button
-      entity: sensor.info_speedtest_upload
-      name: Upload
-      icon: mdi:upload
-      icon_height: 36px
-      show_state: true
-      grid_options:
-        columns: 4
-        rows: 2
-      hold_action:
-        action: more-info
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 22px;
-            background: linear-gradient(135deg, #ff9a9e, #f5576c);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-    - type: button
-      entity: sensor.info_speedtest_ping
-      name: Ping
-      icon: mdi:timer-outline
-      icon_height: 36px
-      show_state: true
-      grid_options:
-        columns: 4
-        rows: 2
-      hold_action:
-        action: more-info
-      card_mod:
-        style: |
-          ha-card {
-            border-radius: 22px;
-            background: linear-gradient(135deg, #43e97b, #12b886);
-            color: #fff;
-            --primary-text-color: #fff;
-            --secondary-text-color: #fff;
-          }
-          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
-    - type: markdown
-      content: |
-        {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
-        {% set ns = namespace(rows=[]) %}
-        {% for e in d %}
-        {% if is_state(e, 'home') %}
-        {% set n = state_attr(e, 'friendly_name') or e %}
-        {% set ip = state_attr(e, 'ip') or '' %}
-        {% set l = n | lower %}
-        {% if 'gateway' in l or 'router' in l or 'udm' in l %}{% set ic = '🛜' %}
-        {% elif state_attr(e, 'is_wired') %}{% set ic = '🔌' %}
-        {% elif 'tv' in l or 'samsung' in l %}{% set ic = '📺' %}
-        {% elif 'phone' in l or 'pixel' in l or 'galaxy' in l %}{% set ic = '📱' %}
-        {% elif 'flur' in l or 'zimmer' in l %}{% set ic = '📡' %}
-        {% else %}{% set ic = '💻' %}{% endif %}
-        {% set ns.rows = ns.rows + [[n, ip, ic]] %}
-        {% endif %}
-        {% endfor %}
-        ## 📶 Im WLAN · {{ ns.rows | length }} Geräte
-        {% if d | length == 0 %}
-        Keine UniFi-Geräte gefunden. In der UniFi-Integration unter „Konfigurieren" das Verfolgen von Clients einschalten.
-        {% endif %}
-        {% for r in ns.rows | sort %}
-        {{ r[2] }} **{{ r[0] }}** · {{ r[1] }}<br>
-        {% endfor %}
     - type: tile
       entity: binary_sensor.flowsinsor_belegung
       name: Belegung
@@ -1322,8 +1180,50 @@ views:
       icon: mdi:information
     - *id001
     - *id002
-    - *id003
-    - *id004
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## ⛽ Tanken
+        {% for fuel in ['Super E10', 'Super', 'Diesel'] %}
+        {% set ns = namespace(items=[]) %}
+        {% for e in ents %}
+        {% set n = state_attr(e, 'friendly_name') or '' %}
+        {% if n.endswith(fuel) and states(e) | is_number %}
+        {% set ns.items = ns.items + [[states(e) | float, n | replace(' ' ~ fuel, '')]] %}
+        {% endif %}
+        {% endfor %}
+        {% set items = ns.items | sort %}
+        {% if items %}
+        {% set lo = items[0][0] %}{% set hi = items[-1][0] %}
+        **{{ fuel }}**
+
+        {% for it in items %}
+        {% set many = items | length > 1 %}
+        {% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}
+        {% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}
+        {{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
+        {% endfor %}
+
+        {% endif %}
+        {% endfor %}
+        🟩 günstig · 🟥 teuer
+    - type: markdown
+      content: |
+        {% set v = states('sensor.stromverbrauch_monat') %}
+        {% set k = states('sensor.stromkosten_monat') %}
+        {% set a = states('input_number.strom_stand_aktuell') | float(0) %}
+        {% set m = states('input_number.strom_stand_monatsanfang') | float(0) %}
+        ## ⚡ Strom · Monat
+        {% if m <= 0 or a < m %}
+        Bitte unten den **Zählerstand Monatsanfang** und den **aktuellen Zählerstand** eintragen.
+        {% elif v | is_number and k | is_number %}
+        # {{ v | float | round(1) }} kWh
+        {% set pct = ([[(k | float / 119 * 100), 0] | max, 100] | min) %}
+        {% set n = (pct / 10) | round | int %}
+        {{ '🟧' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} %
+
+        Kosten **{{ k | float | round(2) }} €** von 119 € Abschlag · {{ '🟢' if k | float <= 119 else '🔴' }} {{ (119 - k | float) | round(2) }} €
+        {% endif %}
   visible:
   - user: 03f203eece904f9fbc34d69a643e5ac0
 - title: Einkauf SiSa Home
@@ -1365,7 +1265,7 @@ views:
       card_mod:
         style: |
           ha-card { border-radius: 28px; }
-  visible: &id005
+  visible: &id003
   - user: ebbe49d05dd448fda91bbd4b9c409e43
   - user: 076ea147d0e04c0695c02e2f416a553d
   - user: 03f203eece904f9fbc34d69a643e5ac0
@@ -1374,7 +1274,7 @@ views:
   icon: mdi:weather-partly-cloudy
   type: sections
   max_columns: 2
-  visible: *id005
+  visible: *id003
   sections:
   - type: grid
     column_span: 2
@@ -1604,7 +1504,7 @@ views:
   icon: mdi:trash-can
   type: sections
   max_columns: 2
-  visible: *id005
+  visible: *id003
   sections:
   - type: grid
     column_span: 2
@@ -1830,3 +1730,539 @@ views:
       grid_options:
         columns: full
         rows: 3
+- title: Tanken
+  path: tanken
+  icon: mdi:gas-station
+  type: sections
+  max_columns: 2
+  visible: &id004
+  - user: ebbe49d05dd448fda91bbd4b9c409e43
+  - user: 076ea147d0e04c0695c02e2f416a553d
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        {% set ns = namespace(best=none, name='') %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Super E10') and states(e) | is_number %}{% if ns.best is none or states(e) | float < ns.best %}{% set ns.best = states(e) | float %}{% set ns.name = n | replace(' Super E10','') %}{% endif %}{% endif %}{% endfor %}
+        ## 🟢 Super E10
+        {% if ns.best is not none %}
+        # {{ '%.3f' | format(ns.best) }} €
+        {{ ns.name }}
+        {% else %}
+        Keine Daten
+        {% endif %}
+      grid_options:
+        columns: 4
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0F766E);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        {% set ns = namespace(best=none, name='') %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Super') and states(e) | is_number %}{% if ns.best is none or states(e) | float < ns.best %}{% set ns.best = states(e) | float %}{% set ns.name = n | replace(' Super','') %}{% endif %}{% endif %}{% endfor %}
+        ## 🔵 Super
+        {% if ns.best is not none %}
+        # {{ '%.3f' | format(ns.best) }} €
+        {{ ns.name }}
+        {% else %}
+        Keine Daten
+        {% endif %}
+      grid_options:
+        columns: 4
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #4FACFE, #2563EB);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        {% set ns = namespace(best=none, name='') %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Diesel') and states(e) | is_number %}{% if ns.best is none or states(e) | float < ns.best %}{% set ns.best = states(e) | float %}{% set ns.name = n | replace(' Diesel','') %}{% endif %}{% endif %}{% endfor %}
+        ## 🟠 Diesel
+        {% if ns.best is not none %}
+        # {{ '%.3f' | format(ns.best) }} €
+        {{ ns.name }}
+        {% else %}
+        Keine Daten
+        {% endif %}
+      grid_options:
+        columns: 4
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FBBF24, #EA580C);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## ⛽ Super E10 · alle Tankstellen
+        {% set ns = namespace(items=[]) %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Super E10') and states(e) | is_number %}{% set ns.items = ns.items + [[states(e) | float, n | replace(' Super E10','')]] %}{% endif %}{% endfor %}
+        {% set items = ns.items | sort %}
+        {% if items %}{% set lo = items[0][0] %}{% set hi = items[-1][0] %}
+        {% for it in items %}{% set many = items | length > 1 %}{% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}{% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}{{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
+        {% endfor %}
+        Spanne: {{ '%.3f' | format(lo) }} – {{ '%.3f' | format(hi) }} € · Unterschied {{ ((hi - lo) * 100) | round(1) }} ct/l · 50 l sparen {{ ((hi - lo) * 50) | round(2) }} €
+        {% else %}Keine Preise gefunden.{% endif %}
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## ⛽ Super · alle Tankstellen
+        {% set ns = namespace(items=[]) %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Super') and states(e) | is_number %}{% set ns.items = ns.items + [[states(e) | float, n | replace(' Super','')]] %}{% endif %}{% endfor %}
+        {% set items = ns.items | sort %}
+        {% if items %}{% set lo = items[0][0] %}{% set hi = items[-1][0] %}
+        {% for it in items %}{% set many = items | length > 1 %}{% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}{% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}{{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
+        {% endfor %}
+        Spanne: {{ '%.3f' | format(lo) }} – {{ '%.3f' | format(hi) }} € · Unterschied {{ ((hi - lo) * 100) | round(1) }} ct/l · 50 l sparen {{ ((hi - lo) * 50) | round(2) }} €
+        {% else %}Keine Preise gefunden.{% endif %}
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## ⛽ Diesel · alle Tankstellen
+        {% set ns = namespace(items=[]) %}
+        {% for e in ents %}{% set n = state_attr(e,'friendly_name') or '' %}{% if n.endswith('Diesel') and states(e) | is_number %}{% set ns.items = ns.items + [[states(e) | float, n | replace(' Diesel','')]] %}{% endif %}{% endfor %}
+        {% set items = ns.items | sort %}
+        {% if items %}{% set lo = items[0][0] %}{% set hi = items[-1][0] %}
+        {% for it in items %}{% set many = items | length > 1 %}{% set sq = '🟩' if (many and loop.first) else ('🟥' if (many and loop.last) else '🟨') %}{% set cnt = 3 + (((it[0] - lo) / (hi - lo) * 7) if hi > lo else 0) %}{{ sq * (cnt | round | int) }} **{{ '%.3f' | format(it[0]) }} €** · {{ it[1] }}<br>
+        {% endfor %}
+        Spanne: {{ '%.3f' | format(lo) }} – {{ '%.3f' | format(hi) }} € · Unterschied {{ ((hi - lo) * 100) | round(1) }} ct/l · 50 l sparen {{ ((hi - lo) * 50) | round(2) }} €
+        {% else %}Keine Preise gefunden.{% endif %}
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
+        {% set ents = integration_entities('tankerkoenig') | select('match', 'sensor\\.') | list %}
+        ## 🏪 Alle Tankstellen-Entitäten
+        {% set bs = integration_entities('tankerkoenig') | select('match','binary_sensor\\.') | list %}
+        {% for b in bs %}{{ '🟢 geöffnet' if is_state(b,'on') else '🔴 zu' if is_state(b,'off') else '⚪ ' ~ states(b) }} · {{ state_attr(b,'friendly_name') }}<br>
+        {% endfor %}
+        {% if bs | length == 0 %}Keine Öffnungsstatus-Sensoren gefunden (Tankerkönig-Integration prüfen).{% endif %}
+        {% if ents | length == 0 %}⚠️ Es wurden keine Preis-Sensoren gefunden. In HA: Einstellungen → Geräte & Dienste → Tankerkönig → Stationen prüfen.{% endif %}
+        Daten: Tankerkönig · 🟩 günstig · 🟥 teuer
+      grid_options:
+        columns: 12
+        rows: 4
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+- title: Strom
+  path: strom
+  icon: mdi:flash
+  type: sections
+  max_columns: 2
+  visible: *id004
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        {% set a = states('input_number.strom_stand_aktuell') | float(0) %}{% set m = states('input_number.strom_stand_monatsanfang') | float(0) %}
+        # ⚡ Strom · {{ now().strftime('%B') }}
+        {% if m <= 0 or a < m %}Bitte unten die **Zählerstände** eintragen.{% else %}
+        # {{ v | round(1) }} kWh
+        {% set pct = ([[(k / 119 * 100), 0] | max, 100] | min) %}{% set n = (pct / 10) | round | int %}{{ '🟧' * n }}{{ '⬜' * (10 - n) }} {{ pct | round | int }} % vom Abschlag (119 €)
+        {% endif %}
+      grid_options:
+        columns: full
+        rows: 4
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FBBF24, #EA580C);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## 💶
+        # {{ k | round(2) }} €
+        Kosten bisher
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #F472B6, #DB2777);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## ⚖️
+        # {{ (119 - k) | round(2) }} €
+        Abschlag-Differenz
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #34D399, #0F766E);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## 📈
+        # {{ (v / day * dim) | round(0) }} kWh
+        Prognose Monatsende
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #A78BFA, #6D28D9);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## 💰
+        # {{ (v / day * dim * p + 14.49) | round(2) }} €
+        Prognose Kosten
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #38BDF8, #1D4ED8);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## 📅
+        # {{ (v / day) | round(1) }} kWh
+        Ø pro Tag
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #94A3B8, #475569);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: markdown
+      content: |
+        {% set p = states('input_number.strom_preis') | float(0) %}{% set p = p if p > 0 else 0.312 %}
+        {% set v = states('sensor.stromverbrauch_monat') | float(0) %}{% set k = states('sensor.stromkosten_monat') | float(0) %}
+        {% set dim = ((now().replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day %}{% set day = now().day %}
+        ## 🏷️
+        # {{ (p * 100) | round(1) }} ct/kWh
+        Arbeitspreis
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FB7185, #BE123C);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: gauge
+      entity: sensor.stromkosten_monat
+      name: Kosten vs. 119 € Abschlag
+      min: 0
+      max: 150
+      needle: true
+      severity:
+        green: 0
+        yellow: 100
+        red: 119
+      grid_options:
+        columns: 12
+        rows: 4
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: entities
+      title: ✍️ Zählerstände eintragen
+      entities:
+      - entity: input_number.strom_stand_aktuell
+      - entity: input_number.strom_stand_monatsanfang
+      - entity: input_number.strom_preis
+      grid_options:
+        columns: 12
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
+        ### ℹ️ So geht es
+        1. **Am Monatsersten** den Zählerstand ablesen und bei *Zählerstand Monatsanfang* eintragen.
+        2. **Zwischendurch** den aktuellen Stand bei *Zählerstand aktuell* eintragen, Verbrauch und Kosten rechnen sich selbst.
+        3. Kosten = Verbrauch × Arbeitspreis + Grundpreis (14,49 € / Monat). Abschlag: 119 €.
+        4. Arbeitspreis auf 0 lassen = 31,2 ct/kWh.
+      grid_options:
+        columns: 12
+        rows: 4
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+- title: Internet
+  path: internet
+  icon: mdi:wifi
+  type: sections
+  max_columns: 2
+  visible: *id004
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: markdown
+      content: |
+        {% set dl = states('sensor.info_speedtest_download') | float(0) %}{% set ul = states('sensor.info_speedtest_upload') | float(0) %}
+        # 🌐 Internet
+        {{ '🟢 Schnell' if dl >= 50 else '🟡 Mittel' if dl >= 20 else '🔴 Langsam' }} · ⬇️ {{ dl | round(1) }} Mbit/s · ⬆️ {{ ul | round(1) }} Mbit/s
+        Messung: Speedtest.net, wird regelmäßig automatisch aktualisiert.
+      grid_options:
+        columns: full
+        rows: 3
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 24px;
+            background: linear-gradient(135deg, #4FACFE, #2563EB);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+            color: #fff;
+          }
+          ha-markdown { --primary-text-color: #fff; color: #fff; text-align: center; }
+    - type: button
+      entity: sensor.info_speedtest_download
+      name: Download
+      icon: mdi:download
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #4facfe, #2979FF);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
+    - type: button
+      entity: sensor.info_speedtest_upload
+      name: Upload
+      icon: mdi:upload
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #ff9a9e, #f5576c);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
+    - type: button
+      entity: sensor.info_speedtest_ping
+      name: Ping
+      icon: mdi:timer-outline
+      icon_height: 36px
+      show_state: true
+      grid_options:
+        columns: 4
+        rows: 2
+      hold_action:
+        action: more-info
+      card_mod:
+        style: |
+          ha-card {
+            border-radius: 22px;
+            background: linear-gradient(135deg, #43e97b, #12b886);
+            color: #fff;
+            --primary-text-color: #fff;
+            --secondary-text-color: #fff;
+          }
+          ha-state-icon, ha-icon { color: #fff !important; --mdc-icon-size: 36px; }
+    - type: gauge
+      entity: sensor.info_speedtest_download
+      name: Download
+      min: 0
+      max: 250
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: gauge
+      entity: sensor.info_speedtest_upload
+      name: Upload
+      min: 0
+      max: 100
+      grid_options:
+        columns: 6
+        rows: 3
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: history-graph
+      title: Verlauf 3 Tage
+      hours_to_show: 72
+      entities:
+      - entity: sensor.info_speedtest_download
+      - entity: sensor.info_speedtest_upload
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: history-graph
+      title: Ping 3 Tage
+      hours_to_show: 72
+      entities:
+      - entity: sensor.info_speedtest_ping
+      grid_options:
+        columns: 12
+        rows: 4
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
+        {% set d = integration_entities('unifi') | select('match', 'device_tracker\\.') | list %}
+        {% set ns = namespace(rows=[]) %}
+        {% for e in d %}
+        {% if is_state(e, 'home') %}
+        {% set n = state_attr(e, 'friendly_name') or e %}
+        {% set ip = state_attr(e, 'ip') or '' %}
+        {% set l = n | lower %}
+        {% if 'gateway' in l or 'router' in l or 'udm' in l %}{% set ic = '🛜' %}
+        {% elif state_attr(e, 'is_wired') %}{% set ic = '🔌' %}
+        {% elif 'tv' in l or 'samsung' in l %}{% set ic = '📺' %}
+        {% elif 'phone' in l or 'pixel' in l or 'galaxy' in l %}{% set ic = '📱' %}
+        {% elif 'flur' in l or 'zimmer' in l %}{% set ic = '📡' %}
+        {% else %}{% set ic = '💻' %}{% endif %}
+        {% set ns.rows = ns.rows + [[n, ip, ic]] %}
+        {% endif %}
+        {% endfor %}
+        ## 📶 Im WLAN · {{ ns.rows | length }} Geräte
+        {% if d | length == 0 %}
+        Keine UniFi-Geräte gefunden. In der UniFi-Integration unter „Konfigurieren" das Verfolgen von Clients einschalten.
+        {% endif %}
+        {% for r in ns.rows | sort %}
+        {{ r[2] }} **{{ r[0] }}** · {{ r[1] }}<br>
+        {% endfor %}
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
