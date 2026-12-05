@@ -2299,6 +2299,21 @@ views:
           ha-card { border-radius: 24px; }
     - type: markdown
       content: |
+        ### 🗒️ Meine Eintragungen
+        {% set l = state_attr('sensor.strom_ablesungen','liste') %}
+        {% if l %}
+        {% for e in l[:12] %}{% set nxt = l[loop.index] if loop.index < l | length else none %}
+        📅 **{{ e.datum }}** {{ e.uhr }} · **{{ '%.1f' | format(e.stand | float) }} kWh**{% if nxt %} · +{{ (e.stand - nxt.stand) | round(1) }} kWh seit {{ nxt.datum }}{% endif %}<br>
+        {% endfor %}
+        {% else %}Noch keine Eintragung. Sobald du bei *Zählerstand aktuell* einen neuen Wert einträgst, steht er hier mit Datum.{% endif %}
+      grid_options:
+        columns: 12
+        rows: 5
+      card_mod:
+        style: |
+          ha-card { border-radius: 24px; }
+    - type: markdown
+      content: |
         ### ℹ️ So geht es
         1. **Am Monatsersten** den Zählerstand ablesen und bei *Zählerstand Monatsanfang* eintragen.
         2. **Zwischendurch** den aktuellen Stand bei *Zählerstand aktuell* eintragen, Verbrauch und Kosten rechnen sich selbst.

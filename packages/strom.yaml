@@ -78,3 +78,21 @@ template:
           {% set p = p if p > 0 else 0.312 %}
           {% set tage = (now().date() - as_datetime('2026-02-01').date()).days %}
           {{ (states('sensor.stromverbrauch_jahr') | float(0) * p + 173.93 * tage / 365) | round(2) }}
+  # Protokoll: jede Eingabe von "Zählerstand aktuell" wird mit Datum gespeichert (letzte 36)
+  - trigger:
+      - platform: state
+        entity_id: input_number.strom_stand_aktuell
+    condition:
+      - condition: template
+        value_template: "{{ trigger.to_state is not none and trigger.to_state.state | is_number }}"
+    sensor:
+      - name: Strom Ablesungen
+        unique_id: strom_ablesungen
+        icon: mdi:history
+        state: "{{ now().strftime('%d.%m.%Y %H:%M') }}"
+        attributes:
+          liste: >
+            {% set neu = {'datum': now().strftime('%d.%m.%Y'), 'uhr': now().strftime('%H:%M'), 'stand': trigger.to_state.state | float(0)} %}
+            {% set alt = this.attributes.get('liste', []) if this is defined and this.attributes is defined else [] %}
+            {{ ([neu] + (alt | list))[:36] }}
+
